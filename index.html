@@ -84,7 +84,7 @@ body{background:#050505;color:#fff}
 @media(max-width:900px){.mainnav{padding:8px 0}.nav{order:3;width:100%;justify-content:flex-start;gap:14px}.promo-grid{grid-template-columns:1fr 1fr}.promo-side{grid-column:1/-1;grid-template-columns:1fr 1fr}.benefits{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.topbar{padding:0 13px}.topline{font-size:10px}.topline .slogan{display:none}.logo{font-size:33px}.mainnav{gap:8px}.nav{overflow-x:auto;flex-wrap:nowrap}.nav button{white-space:nowrap;font-size:10px}.searchbox{min-width:120px;flex:1}.hero-split{grid-template-columns:1fr}.hero-half{height:260px}.hero-center{padding:9px 12px}.hero-center p{font-size:12px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit{justify-content:flex-start;border:0}.promo-grid{grid-template-columns:1fr}.promo-side{grid-template-columns:1fr 1fr}.popular-grid{grid-template-columns:repeat(2,1fr)}.account-grid{grid-template-columns:1fr}}
 
-/* phone menu and White Edition contrast */
+/* phone menu and Tailored Edit contrast */
 @media(max-width:520px){.nav button:not(.cart){display:inline-block}}
 .hero-formal:before{background:linear-gradient(0deg,#fffe,#fffb 65%,#fff3)}
 @media(max-width:600px){.nav{flex-basis:100%}.hero-center{display:none}}
@@ -92,14 +92,14 @@ body{background:#050505;color:#fff}
 </head>
 <body>
 <header class="topbar">
-<div class="topline"><span>🚚 &nbsp; Free delivery on orders over R999</span><span class="slogan">Two worlds. <em>One</em> wardrobe.</span><span><button onclick="showView('account')">Sign In</button> | <button onclick="showView('account')">Sign Up</button></span></div>
+<div class="topline"><span>🚚 &nbsp; Free delivery on orders over R999</span><span class="slogan">Two worlds. <em>One</em> wardrobe.</span><span><button id="sizeToggle" onclick="toggleSizes()" aria-label="Switch between UK and US sizes">SIZES: UK</button> | <button onclick="showView('account')">Sign In</button> | <button onclick="showView('account')">Sign Up</button></span></div>
 <div class="mainnav"><a class="logo" href="#" onclick="showView('home');return false">web<span>lime</span></a>
-<nav class="nav"><button class="textbtn" onclick="showView('home')">HOME</button><button class="textbtn" onclick="showView('street')">STREETWEAR</button><button class="textbtn" onclick="showView('formal')">FORMAL</button><button class="textbtn" onclick="showView('specials')">SPECIALS</button><button class="textbtn" onclick="showView('style')">FIND MY <span class="style-word">STYLE</span></button><button class="textbtn" onclick="showView('wishlist')">WISHLIST</button><button class="textbtn" onclick="showView('addresses')">ADDRESSES</button><button class="textbtn" onclick="showView('account')">ORDERS</button><button class="cart" onclick="showCart()">BAG (<span id="cartCount">0</span>)</button></nav>
+<nav class="nav"><button class="textbtn" onclick="showView('home')">HOME</button><button class="textbtn" onclick="showView('street')">STREETWEAR</button><button class="textbtn" onclick="showView('formal')">FORMAL</button><button class="textbtn" onclick="showView('specials')">SPECIALS</button><button class="textbtn" onclick="showView('gifts')">GIFT BOX</button><button class="textbtn" onclick="showView('style')">FIND MY <span class="style-word">STYLE</span></button><button class="textbtn" onclick="showView('wishlist')">WISHLIST</button><button class="textbtn" onclick="showView('addresses')">ADDRESSES</button><button class="textbtn" onclick="showView('account')">ORDERS</button><button class="cart" onclick="showCart()">BAG (<span id="cartCount">0</span>)</button></nav>
 <div class="searchbox">⌕ <input id="globalSearch" placeholder="Search products..." onkeydown="if(event.key==='Enter')searchProducts()"></div><div class="top-actions"><button onclick="showView('wishlist')">♡</button><button onclick="showCart()">♧</button></div></div></header>
 <main>
 <section id="home" class="view active landing"><div class="hero-split">
-<div class="hero-half hero-street"><div><div class="eyebrow">THE BLACK EDITION</div><h2>THE<br><em>BLACK</em><br>EDITION</h2><p>Streetwear. Urban. Bold.</p><button class="hero-button" onclick="showView('street')">SHOP STREETWEAR →</button></div></div>
-<div class="hero-half hero-formal"><div><div class="eyebrow" style="color:#222">THE WHITE EDITION</div><h2 style="color:#080808">THE<br>WHITE<br>EDITION</h2><p style="color:#111">Formal. Classy. Timeless.</p><button class="hero-button" onclick="showView('formal')">SHOP FORMAL →</button></div></div>
+<div class="hero-half hero-street"><div><div class="eyebrow">STREETWEAR</div><h2>THE<br><em>STREET</em><br>EDIT</h2><p>Urban. Relaxed. Bold.</p><button class="hero-button" onclick="showView('street')">SHOP STREETWEAR →</button></div></div>
+<div class="hero-half hero-formal"><div><div class="eyebrow" style="color:#222">FORMAL</div><h2 style="color:#080808">THE<br>TAILORED<br>EDIT</h2><p style="color:#111">Sharp. Classic. Timeless.</p><button class="hero-button" onclick="showView('formal')">SHOP FORMAL →</button></div></div>
 <div class="hero-center"><b>web<span>lime</span></b><p>Two worlds. <em style="color:var(--lime);font-style:normal">One</em> wardrobe.</p></div></div>
 <div class="benefits"><div class="benefit"><i>♧</i><div><b>Free Delivery</b><small>On orders over R999</small></div></div><div class="benefit"><i>◇</i><div><b>Secure Payments</b><small>Powered by Paystack</small></div></div><div class="benefit"><i>⟳</i><div><b>Easy Returns</b><small>7-Day Policy</small></div></div><div class="benefit"><i>♧</i><div><b>24/7 Support</b><small>We're here to help</small></div></div><div class="benefit"><i>☆</i><div><b>Premium Quality</b><small>Shop with confidence</small></div></div></div>
 <div class="promo-grid"><div class="promo style-promo"><h2>FIND MY <span class="red">STYLE</span></h2><p>Discover looks tailored to you.</p><button class="hero-button lime" onclick="showView('style')">TAKE THE STYLE QUIZ →</button></div>
@@ -111,18 +111,23 @@ body{background:#050505;color:#fff}
 <div class="popular-card" style="background-image:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=600&q=80')"><span>20 Streetwear Collections →</span></div>
 <div class="popular-card" style="background-image:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80')"><span>46 Formal Countries →</span></div></div></section>
 <section id="street" class="view section dark">
-<button class="back" onclick="showView('home')">← BACK TO BOTH WORLDS</button><div class="section-head"><div><div class="eyebrow">THE BLACK EDITION</div><h1>Streetwear</h1></div><p>Urban essentials, expressive silhouettes and everyday pieces. Explore collections inspired by influential cities around the world.</p></div>
+<button class="back" onclick="showView('home')">← BACK TO BOTH WORLDS</button><div class="section-head"><div><div class="eyebrow">STREETWEAR</div><h1>Streetwear</h1></div><p>Urban essentials, expressive silhouettes and everyday pieces. Explore collections inspired by influential cities around the world.</p></div>
 <div class="pills"><button class="pill active" onclick="setGender('street','All',this)">ALL</button><button class="pill" onclick="setGender('street','For Him',this)">FOR HIM</button><button class="pill" onclick="setGender('street','For Her',this)">FOR HER</button></div>
 <div class="filterrow"><b style="font-size:11px;letter-spacing:1px">SHOP BY CITY</b><input class="search" id="streetSearch" placeholder="Search cities..." oninput="filterCategories('street')"></div><div class="city-grid" id="cityGrid"></div><div class="products" id="streetProducts"></div>
 </section>
 <section id="formal" class="view section light">
-<button class="back" onclick="showView('home')">← BACK TO BOTH WORLDS</button><div class="section-head"><div><div class="eyebrow">THE WHITE EDITION</div><h1>Formal</h1></div><p>Tailored suits, tuxedos, elegant dresses and occasionwear. Explore formal style through the countries of Europe.</p></div>
+<button class="back" onclick="showView('home')">← BACK TO BOTH WORLDS</button><div class="section-head"><div><div class="eyebrow">FORMAL</div><h1>Formal</h1></div><p>Tailored suits, tuxedos, elegant dresses and occasionwear. Explore formal style through the countries of Europe.</p></div>
 <div class="pills"><button class="pill active" onclick="setGender('formal','All',this)">ALL</button><button class="pill" onclick="setGender('formal','For Him',this)">FOR HIM</button><button class="pill" onclick="setGender('formal','For Her',this)">FOR HER</button></div>
 <div class="filterrow"><b style="font-size:11px;letter-spacing:1px">SHOP BY EUROPEAN COUNTRY</b><input class="search" id="formalSearch" placeholder="Search countries..." oninput="filterCategories('formal')"></div><div class="country-grid" id="countryGrid"></div><div class="products" id="formalProducts"></div>
 </section>
 <section id="cart" class="view section light"><button class="back" onclick="showView(lastShop)">← CONTINUE SHOPPING</button><div class="section-head"><div><div class="eyebrow">YOUR SELECTION</div><h1>Shopping bag</h1></div></div><div id="cartItems" class="empty">Your bag is empty.</div></section>
 <section id="specials" class="view section dark"><div class="section-head"><div><div class="eyebrow">LIMITED-TIME EDIT</div><h1>Specials</h1></div><p>Explore selected Weblime pieces and new arrivals.</p></div><div id="specialProducts" class="products"></div></section>
-<section id="style" class="view section dark"><div class="section-head"><div><div class="eyebrow">YOUR LOOK, YOUR RULES</div><h1>Find My <span class="red">Style</span></h1></div><p>Choose a direction and discover the collection.</p></div><div style="max-width:600px;border:1px solid #444;padding:22px;border-radius:10px"><h3>Choose your world</h3><div class="pills"><button class="pill active" onclick="setStyleChoice('street',this)">Streetwear</button><button class="pill" onclick="setStyleChoice('formal',this)">Formal</button></div><h3>Shopping for</h3><div class="pills"><button class="pill active" onclick="setStyleGender('All',this)">All</button><button class="pill" onclick="setStyleGender('For Him',this)">For Him</button><button class="pill" onclick="setStyleGender('For Her',this)">For Her</button></div><button class="hero-button lime" onclick="applyStyleChoice()">SHOW MY STYLE →</button></div></section>
+<section id="style" class="view section dark"><div class="section-head"><div><h1>Find My <span class="red">Style</span></h1></div><p>Seven questions to find your archetype and where to shop it.</p></div><div id="styleQuiz" style="max-width:600px;border:1px solid #444;padding:22px;border-radius:10px"></div></section>
+<section id="gifts" class="view section dark"><div class="section-head"><div><h1>Gift Box</h1></div><p style="color:#fff;font-size:18px"><b>The exclusive side of weblime...</b></p></div><div id="giftProducts" class="products"></div></section>
+<section id="returns" class="view section light"><h1>Returns</h1><div style="max-width:650px;line-height:1.7"><p>You may cancel an online order within 7 days of receiving it, without giving a reason. You pay the direct cost of sending it back, and we refund you within 30 days of cancellation. Some items, such as personalised goods, are excluded.</p><p>If an item is defective, you may return it within 6 months of delivery at our cost and choose a repair, replacement or refund.</p></div></section>
+<section id="delivery" class="view section light"><h1>Delivery</h1><div style="max-width:650px;line-height:1.7"><p>Delivery costs R199. It is free on orders over R999.</p><p>Estimated delivery time: [add your delivery time].</p></div></section>
+<section id="privacy" class="view section light"><h1>Privacy</h1><div style="max-width:650px;line-height:1.7"><p>We collect your name, email, phone number and delivery address to process and deliver your order. Paystack handles payment. Our data is stored with Supabase, and saved addresses, bag and wishlist stay in your browser.</p><p>We share your details only as needed to run your order. You may ask to see, correct or delete your information by contacting us. You may also complain to South Africa’s Information Regulator.</p></div></section>
+<section id="contact" class="view section light"><h1>Contact us</h1><div style="max-width:650px;line-height:1.7"><p>Email: [add your email]</p><p>WhatsApp: [add your number]</p><p>Hours: [add your hours]</p><p>Business name and address: [add your details]</p></div></section>
 <section id="wishlist" class="view section light"><div class="section-head"><div><div class="eyebrow">SAVED FOR LATER</div><h1>Wishlist</h1></div></div><div id="wishlistItems" class="products"></div></section>
 <section id="account" class="view section light"><div class="section-head"><div><div class="eyebrow">YOUR WEBLIME ACCOUNT</div><h1>Sign In / Sign Up</h1></div><p>Use your customer account to view orders.</p></div><div class="account-grid"><div class="account-panel"><h2>Customer account</h2><label>Email</label><input id="customerEmail" type="email" placeholder="you@example.com"><label>Password</label><input id="customerPassword" type="password" placeholder="At least 6 characters"><button onclick="customerSignIn()">SIGN IN</button><button class="subtle" onclick="customerSignUp()">CREATE ACCOUNT</button><p id="customerMessage" style="font-size:12px;color:#a22"></p><button class="subtle" onclick="customerSignOut()">SIGN OUT</button></div><div class="account-panel"><h2>Your orders</h2><p id="customerOrdersMessage">Sign in to view orders.</p><div id="customerOrders"></div></div></div></section>
 <section id="addresses" class="view section light"><div class="section-head"><div><div class="eyebrow">DELIVERY DETAILS</div><h1>My Addresses</h1></div><p>Save delivery addresses on this device.</p></div><div class="account-grid"><div class="account-panel"><h2>Add address</h2><label>Full name</label><input id="addrName" placeholder="Full name"><label>Phone</label><input id="addrPhone" placeholder="+27"><label>Street address</label><input id="addrStreet" placeholder="Street and number"><label>Suburb</label><input id="addrSuburb" placeholder="Suburb"><label>City</label><input id="addrCity" placeholder="City"><label>Province</label><input id="addrProvince" placeholder="Province"><label>Postal code</label><input id="addrPostal" placeholder="Postal code"><button onclick="saveWeblimeAddress()">SAVE ADDRESS</button></div><div class="account-panel"><h2>Saved addresses</h2><div id="addressList"></div></div></div></section>
@@ -135,14 +140,14 @@ body{background:#050505;color:#fff}
 <div class="admin-tabs"><button class="active" onclick="adminTab('overview',this)">OVERVIEW</button><button onclick="adminTab('products',this)">PRODUCTS</button><button onclick="adminTab('orders',this)">ORDERS</button><button onclick="adminTab('categories',this)">CATEGORIES</button><button onclick="adminTab('settings',this)">STORE SETTINGS</button></div>
 <div id="adminOverview" class="admin-pane"><div class="admin-grid"><div class="stat"><small>PRODUCTS IN CATALOGUE</small><strong id="statProducts">0</strong></div><div class="stat"><small>BAG ITEMS (THIS SESSION)</small><strong id="statBag">0</strong></div><div class="stat"><small>STREETWEAR COLLECTIONS</small><strong>20</strong></div><div class="stat"><small>FORMAL COUNTRY CATEGORIES</small><strong>46</strong></div></div><div class="admin-panel"><h2>Quick actions</h2><button class="admin-action" onclick="adminTab('products',document.querySelectorAll('.admin-tabs button')[1])">ADD / MANAGE PRODUCTS</button></div></div>
 <div id="adminProducts" class="admin-pane" hidden><div class="admin-panel"><h2 id="productFormTitle">Add a product</h2><form class="admin-form" id="productForm" onsubmit="saveProduct(event)">
-<label>Product name<input id="pName" required placeholder="e.g. Essential Hoodie"></label><label>Price (ZAR)<input id="pPrice" type="number" min="0.01" step="0.01" required placeholder="599.00"></label><label>Stock quantity<input id="pStock" type="number" min="0" step="1" value="0" required></label><label>Section<select id="pSection"><option value="street">Streetwear</option><option value="formal">Formal</option></select></label><label>Department<select id="pGender"><option>For Him</option><option>For Her</option></select></label><label>Category / collection<input id="pCategory" placeholder="e.g. Tokyo or Italy"></label><label>Image URL<input id="pImage" type="url" placeholder="https://..."></label><label class="form-wide">Product description<input id="pDescription" placeholder="Fabric, fit, details..."></label>
+<label>Product name<input id="pName" required placeholder="e.g. Essential Hoodie"></label><label>Price (ZAR)<input id="pPrice" type="number" min="0.01" step="0.01" required placeholder="599.00"></label><label>Stock quantity<input id="pStock" type="number" min="0" step="1" value="0" required></label><label>Section<select id="pSection"><option value="street">Streetwear</option><option value="formal">Formal</option></select></label><label>Department<select id="pGender"><option>For Him</option><option>For Her</option></select></label><label>Category / collection<input id="pCategory" placeholder="e.g. Tokyo or Italy"></label><label class="form-wide">Sizes / colours and stock (blank = one size)<input id="pVariants" placeholder="S Black:3, M Black:5, L White:2"></label><label>Image URL<input id="pImage" type="url" placeholder="https://..."></label><label class="form-wide">Product description<input id="pDescription" placeholder="Fabric, fit, details..."></label>
 <div class="form-actions form-wide"><button class="admin-action" id="saveProductButton" type="submit">SAVE PRODUCT</button><button class="secondary-action" id="cancelEditButton" type="button" onclick="cancelProductEdit()" hidden>CANCEL EDIT</button></div></form></div><div class="admin-panel"><h2>Current catalogue</h2><div id="adminProductTable"></div></div></div>
 <div id="adminOrders" class="admin-pane" hidden><div class="admin-panel"><h2>Order management</h2><p id="ordersMessage" style="color:#777;font-size:13px">Loading orders…</p><div id="adminOrderTable"></div></div></div>
 <div id="adminCategories" class="admin-pane" hidden><div class="admin-panel"><h2>Store categories</h2><p><b>Streetwear:</b> 20 city-inspired collections, with All / For Him / For Her filters.</p><p><b>Formal:</b> European country collections, with All / For Him / For Her filters.</p><p style="color:#777;font-size:12px">Assign a city or country name in the product's Category / collection field.</p></div></div>
-<div id="adminSettings" class="admin-pane" hidden><div class="admin-panel"><h2>Store settings</h2><p>Store: weblime</p><p>Currency: South African rand (ZAR)</p><p>Streetwear theme: Black edition</p><p>Formal theme: White edition</p></div></div>
+<div id="adminSettings" class="admin-pane" hidden><div class="admin-panel"><h2>Store settings</h2><p>Store: weblime</p><p>Currency: South African rand (ZAR)</p><p>Streetwear collection: The Street Edit</p><p>Formal collection: The Tailored Edit</p></div></div>
 </div></div></section>
 </main>
-<footer class="footer"><span>© 2026 WEBLIME. ALL STYLE, TWO WORLDS.</span><span>INTERNATIONAL FASHION STORE</span><button class="admin-link" onclick="showView('admin')">ADMIN PORTAL ↗</button></footer>
+<footer class="footer" style="align-items:center;justify-content:flex-start"><button type="button" aria-label="Administrator sign in" onclick="showView('admin')" style="width:36px;height:36px;padding:0;border:0;background:none;opacity:.75"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#5c9e1f"/><circle cx="16" cy="16" r="12.5" fill="#e8f7b0"/><circle cx="16" cy="16" r="11" fill="#a8dc3c"/><g stroke="#e8f7b0" stroke-width="1.5"><path d="M16 16V6" transform="rotate(0 16 16)"/><path d="M16 16V6" transform="rotate(45 16 16)"/><path d="M16 16V6" transform="rotate(90 16 16)"/><path d="M16 16V6" transform="rotate(135 16 16)"/><path d="M16 16V6" transform="rotate(180 16 16)"/><path d="M16 16V6" transform="rotate(225 16 16)"/><path d="M16 16V6" transform="rotate(270 16 16)"/><path d="M16 16V6" transform="rotate(315 16 16)"/></g></svg></button><span>© 2026 WEBLIME. ALL STYLE, TWO WORLDS.</span><span>INTERNATIONAL FASHION STORE</span><span style="display:flex;gap:14px;flex-wrap:wrap"><button class="textbtn" onclick="showView('returns')">Returns</button><button class="textbtn" onclick="showView('delivery')">Delivery</button><button class="textbtn" onclick="showView('privacy')">Privacy</button><button class="textbtn" onclick="showView('contact')">Contact us</button></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://asapioovworrhnthvdsv.supabase.co";
@@ -180,9 +185,12 @@ async function isCurrentUserAdmin(){if(!db||!signedInAdmin)return false;const {d
 async function adminLogin(){if(!db){setLoginMessage("Supabase is not configured.");return;}const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;if(!email||!password){setLoginMessage("Enter your administrator email and password.");return;}setLoginMessage("Signing in…");const {data,error}=await db.auth.signInWithPassword({email,password});if(error){setLoginMessage(error.message);return;}signedInAdmin=data.user;if(!(await isCurrentUserAdmin())){await db.auth.signOut();signedInAdmin=null;setLoginMessage("This account is not authorised as a Weblime administrator.");return;}document.getElementById("adminLogin").hidden=true;document.getElementById("adminContent").hidden=false;document.getElementById("adminIdentity").textContent="Signed in as "+(signedInAdmin.email||"administrator");await loadProducts();renderAdminProducts();updateAdminStats();}
 async function adminLogout(){if(db)await db.auth.signOut();signedInAdmin=null;document.getElementById("adminContent").hidden=true;document.getElementById("adminLogin").hidden=false;document.getElementById("adminPassword").value="";setLoginMessage("You have signed out.");}
 function adminTab(tab,btn){document.querySelectorAll(".admin-pane").forEach(x=>x.hidden=true);document.getElementById("admin"+tab[0].toUpperCase()+tab.slice(1)).hidden=false;document.querySelectorAll(".admin-tabs button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");if(tab==="products")renderAdminProducts();if(tab==="orders")loadOrders();updateAdminStats();}
-async function loadProducts(){if(!db)return;const {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});if(error){console.error(error);return;}demoProducts.street=[];demoProducts.formal=[];for(const row of(data||[])){if(!["street","formal"].includes(row.section))continue;const item={id:row.id,name:row.name,price:Number(row.price),section:row.section,gender:row.department,tag:(row.category||"NEW ARRIVAL").toUpperCase(),category:row.category,img:row.image_url,description:row.description,stock:Number(row.stock||0)};demoProducts[row.section].push(item);}adminProducts=[...demoProducts.street,...demoProducts.formal];renderProducts("street");renderProducts("formal");renderAdminProducts();updateAdminStats();}
-async function saveProduct(e){e.preventDefault();if(!db||!signedInAdmin){alert("Sign in as an administrator first.");return;}const p={name:document.getElementById("pName").value.trim(),price:Number(document.getElementById("pPrice").value),section:document.getElementById("pSection").value,department:document.getElementById("pGender").value,category:document.getElementById("pCategory").value.trim()||null,image_url:document.getElementById("pImage").value.trim()||null,description:document.getElementById("pDescription").value.trim()||null,stock:Number(document.getElementById("pStock").value),active:true,updated_at:new Date().toISOString()};if(!p.name||!Number.isFinite(p.price)||p.price<=0||!Number.isInteger(p.stock)||p.stock<0){alert("Check the product name, price and stock quantity.");return;}const result=editingProductId?await db.from("products").update(p).eq("id",editingProductId):await db.from("products").insert(p);if(result.error){alert("Could not save product: "+result.error.message);return;}cancelProductEdit();await loadProducts();alert(editingProductId?"Product updated.":"Product saved.");}
-function editProduct(i){const p=adminProducts[i];if(!p?.id){alert("This sample item is not in the live database.");return;}editingProductId=p.id;document.getElementById("productFormTitle").textContent="Edit product";document.getElementById("pName").value=p.name||"";document.getElementById("pPrice").value=p.price??"";document.getElementById("pStock").value=p.stock??0;document.getElementById("pSection").value=p.section||"street";document.getElementById("pGender").value=p.gender||"For Him";document.getElementById("pCategory").value=p.category||"";document.getElementById("pImage").value=p.img||"";document.getElementById("pDescription").value=p.description||"";document.getElementById("saveProductButton").textContent="UPDATE PRODUCT";document.getElementById("cancelEditButton").hidden=false;document.getElementById("productForm").scrollIntoView({behavior:"smooth",block:"start"});}
+async function loadProducts(){if(!db)return;const {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});if(error){console.error(error);return;}demoProducts.street=[];demoProducts.formal=[];for(const row of(data||[])){if(!["street","formal"].includes(row.section))continue;const item={id:row.id,name:row.name,price:Number(row.price),section:row.section,gender:row.department,tag:(row.category||"NEW ARRIVAL").toUpperCase(),category:row.category,img:row.image_url,variants:row.variants,description:row.description,stock:Number(row.stock||0)};demoProducts[row.section].push(item);}adminProducts=[...demoProducts.street,...demoProducts.formal];renderProducts("street");renderProducts("formal");renderAdminProducts();updateAdminStats();}
+async function saveProduct(e){e.preventDefault();if(!db||!signedInAdmin){alert("Sign in as an administrator first.");return;}const p={name:document.getElementById("pName").value.trim(),price:Number(document.getElementById("pPrice").value),section:document.getElementById("pSection").value,department:document.getElementById("pGender").value,category:document.getElementById("pCategory").value.trim()||null,image_url:document.getElementById("pImage").value.trim()||null,description:document.getElementById("pDescription").value.trim()||null,stock:Number(document.getElementById("pStock").value),active:true,updated_at:new Date().toISOString()};
+const vt=document.getElementById("pVariants").value.split(",").map(x=>x.trim()).filter(Boolean),vm=vt.map(x=>x.match(/^(.+?)\s*:\s*(\d+)$/));
+if(vm.includes(null)){alert("Write each size as name:stock, for example M Black:5");return;}
+p.variants=vm.length?Object.fromEntries(vm.map(m=>[m[1],Number(m[2])])):null;if(!p.name||!Number.isFinite(p.price)||p.price<=0||!Number.isInteger(p.stock)||p.stock<0){alert("Check the product name, price and stock quantity.");return;}const result=editingProductId?await db.from("products").update(p).eq("id",editingProductId):await db.from("products").insert(p);if(result.error){alert("Could not save product: "+result.error.message);return;}cancelProductEdit();await loadProducts();alert(editingProductId?"Product updated.":"Product saved.");}
+function editProduct(i){const p=adminProducts[i];if(!p?.id){alert("This sample item is not in the live database.");return;}editingProductId=p.id;document.getElementById("productFormTitle").textContent="Edit product";document.getElementById("pName").value=p.name||"";document.getElementById("pPrice").value=p.price??"";document.getElementById("pStock").value=p.stock??0;document.getElementById("pSection").value=p.section||"street";document.getElementById("pGender").value=p.gender||"For Him";document.getElementById("pCategory").value=p.category||"";document.getElementById("pImage").value=p.img||"";document.getElementById("pVariants").value=Object.entries(p.variants||{}).map(([k,v])=>k+":"+v).join(", ");document.getElementById("pDescription").value=p.description||"";document.getElementById("saveProductButton").textContent="UPDATE PRODUCT";document.getElementById("cancelEditButton").hidden=false;document.getElementById("productForm").scrollIntoView({behavior:"smooth",block:"start"});}
 function cancelProductEdit(){editingProductId=null;document.getElementById("productForm").reset();document.getElementById("pStock").value=0;document.getElementById("productFormTitle").textContent="Add a product";document.getElementById("saveProductButton").textContent="SAVE PRODUCT";document.getElementById("cancelEditButton").hidden=true;}
 function renderAdminProducts(){const el=document.getElementById("adminProductTable");if(!el)return;if(!adminProducts.length){el.innerHTML='<p class="empty">No products in the live catalogue yet. Add your first product above.</p>';return;}el.innerHTML='<table class="admin-table"><thead><tr><th>PRODUCT</th><th>SECTION</th><th>DEPARTMENT</th><th>PRICE</th><th>STOCK</th><th>ACTION</th></tr></thead><tbody>'+adminProducts.map((p,i)=>`<tr><td>${escapeHtml(p.name)}</td><td>${p.section==="street"?"Streetwear":"Formal"}</td><td>${escapeHtml(p.gender||"")}</td><td>${money(p.price)}</td><td>${Number(p.stock||0)}</td><td><button class="secondary-action" onclick="editProduct(${i})">EDIT</button> <button class="danger" onclick="deleteProduct(${i})">DELETE</button></td></tr>`).join("")+"</tbody></table>";}
 async function deleteProduct(i){const p=adminProducts[i];if(!p?.id){alert("This sample item is not in the live database.");return;}if(!confirm("Permanently delete "+p.name+"?"))return;const {error}=await db.from("products").delete().eq("id",p.id);if(error){alert("Could not delete product: "+error.message);return;}if(editingProductId===p.id)cancelProductEdit();await loadProducts();renderAdminProducts();}
@@ -244,10 +252,10 @@ checkoutPaystack=async function(){
  const delivery=Object.fromEntries(DF.map(([k])=>[k,document.getElementById("co_"+k).value.trim()]));
  if(["name","phone","street","city","postal"].some(k=>!delivery[k])){alert("Please complete your delivery details.");return}
  if(cart.some(p=>!p.id)){alert("Your bag has a sample product that can't be bought. Please remove it.");return}
- const q={};cart.forEach(p=>q[p.id]=(q[p.id]||0)+1);
+ const q={};cart.forEach(p=>{const k=p.id+"|"+(p.variant||"");q[k]=(q[k]||0)+1});
  const b=document.getElementById("checkoutButton");b.disabled=true;b.textContent="CONNECTING TO PAYSTACK…";
  try{
-  const {data,error}=await db.functions.invoke("initialize-payment",{body:{email,delivery,items:Object.entries(q).map(([id,quantity])=>({id,quantity}))}});
+  const {data,error}=await db.functions.invoke("initialize-payment",{body:{email,delivery,items:Object.entries(q).map(([k,quantity])=>({id:k.slice(0,36),variant:k.slice(37),quantity}))}});
   if(error){const d=await error.context?.json?.().catch(()=>null);throw new Error(d?.error||error.message)}
   if(!data?.authorization_url)throw new Error("Payment could not start.");
   location.assign(data.authorization_url);
@@ -261,6 +269,112 @@ checkoutPaystack=async function(){
  if(data?.paid){cart=[];localSet("bag",cart);document.getElementById("cartCount").textContent=0;alert("Payment received. Thank you! Your reference is "+ref)}
  else alert("We couldn't confirm your payment yet. If you were charged, please contact us with reference "+ref);
 })();
+</script>
+<script>
+// Find My Style: 7 questions. The answer order below matches archetypes 0-3.
+const FQ=[
+["You walk into a room where nobody knows you. What do you hope they think?",["They're in charge","There's something calm about them","I've never seen anyone dress like that","They look like they've been somewhere good"]],
+["A free Saturday with no plans. Where do you end up?",["A rooftop dinner, booked last minute","A quiet coffee spot or bookshop","A gallery, market or vintage store","On the road or near the water"]],
+["Which compliment stays with you?",["“You look expensive.”","“So simple, so right.”","“Only you could pull that off.”","“You look so free.”"]],
+["What do you check first on a piece of clothing?",["The cut and how it makes me stand","The fabric and the finish","The detail nobody else has","How easily I can move in it"]],
+["Pick the palette you'd live in.",["Black with a touch of gold","Stone, cream and charcoal","One bold colour, or several","Sand, sky and sun-washed tones"]],
+["What do people come to you for?",["A decision","An honest, steady opinion","A new idea","A good time"]],
+["What should your clothes say when you leave?",["Remember who was here","Nothing loud, and that's the point","Still wondering about that outfit","Catch me if you can"]]];
+const FN={"For Him":["The Midnight Sovereign","The Quiet Maverick","The Modern Alchemist","The Gilded Nomad"],"For Her":["The Velvet Sovereign","The Quiet Siren","The Avant Muse","The Golden Nomad"]};
+const FD=["Sharp, commanding and deliberate. You dress like the decision is already made.","Understated and precise. You let quality do the talking.","Inventive and unrepeatable. You treat getting dressed as making something.","Relaxed, warm and restless. Your style travels with you."];
+const FP={street:[["New York","London","Dubai","Milan","Hong Kong"],["Tokyo","Seoul","Amsterdam","Toronto","Singapore"],["Paris","Berlin","Barcelona","Shanghai","Istanbul"],["Los Angeles","Miami","Sydney","Rome","Madrid"]],
+formal:[["Italy","United Kingdom","Monaco","Switzerland","Austria"],["Denmark","Sweden","Norway","Finland","Estonia"],["France","Belgium","Netherlands","Germany","Czechia"],["Spain","Portugal","Greece","Croatia","Malta"]]};
+let fs={world:"street",who:"",answers:[]};
+const fsBox=document.getElementById("styleQuiz");
+const fsBtn=(label,fn)=>`<button class="pill" style="display:block;width:100%;text-align:left;margin:8px 0;font-size:14px" onclick="${fn}">${label}</button>`;
+function fsDraw(){
+ const n=fs.answers.length;
+ if(!fs.who){fsBox.innerHTML="<h3>Choose your edition</h3>"+fsBtn("The Street Edit (streetwear)","fsWorld('street')")+fsBtn("The Tailored Edit (formal)","fsWorld('formal')")+(fs.picked?"<h3>Shopping for</h3>"+fsBtn("For Him","fsWho('For Him')")+fsBtn("For Her","fsWho('For Her')"):"");return}
+ if(n<7){const [q,a]=FQ[n];
+  // rotate answers so the same archetype isn't always in the same spot
+  fsBox.innerHTML=`<small>Question ${n+1} of 7</small><h3>${q}</h3>`+a.map((_,i)=>(i+n)%4).map(i=>fsBtn(a[i],`fsAnswer(${i})`)).join("")+`<button class="back" style="margin-top:14px" onclick="fsBack()">← Back</button>`;return}
+ const score=[0,0,0,0];fs.answers.forEach((a,i)=>score[a]+=1+i/100); // later answers break ties
+ const t=score.indexOf(Math.max(...score)),places=FP[fs.world][t];
+ fsBox.innerHTML=`<small>Your style is</small><h2 style="font-size:36px;margin:8px 0">${FN[fs.who][t]}</h2><p>${FD[t]}</p><h3>Your ${fs.world==="street"?"cities":"countries"}</h3>`+places.map(p=>fsBtn(p+" →",`fsShop('${p}')`)).join("")+`<button class="hero-button lime" style="margin-top:14px" onclick="fsReset()">RETAKE THE QUIZ</button>`;
+}
+function fsWorld(w){fs.world=w;fs.picked=true;fsDraw();[...fsBox.querySelectorAll("button")].slice(0,2).forEach((b,i)=>b.classList.toggle("active",i===(w==="street"?0:1)))}
+function fsWho(w){fs.who=w;fsDraw()}
+function fsAnswer(i){fs.answers.push(i);fsDraw()}
+function fsBack(){if(fs.answers.length)fs.answers.pop();else fs.who="";fsDraw()}
+function fsReset(){fs={world:"street",who:"",answers:[]};fsDraw()}
+function fsShop(place){
+ const t=fs.world;selected[t]=place;showView(t);
+ const pill=[...document.querySelectorAll("#"+t+" .pill")].find(b=>b.textContent.trim().toLowerCase()===fs.who.toLowerCase());
+ if(pill)setGender(t,fs.who,pill);else{gender[t]=fs.who;renderProducts(t)}
+}
+fsDraw();
+</script>
+<script>
+// Gift Box: live boxes are products whose Category is "Gift Box". Examples show until you add one.
+const GIFT_EXAMPLES=[
+{name:"The City Starter Box",price:1850,gender:"For Him",description:"Oversized hoodie outfit, graphic tee outfit, utility jacket layer"},
+{name:"The Street Muse Box",price:1750,gender:"For Her",description:"Street set, graphic tee outfit, relaxed hoodie outfit"},
+{name:"The Boardroom Box",price:4600,gender:"For Him",description:"Tailored suit, smart-casual blazer outfit, shirt and trouser outfit"},
+{name:"The Evening Edit Box",price:3900,gender:"For Her",description:"Evening dress, occasion dress, tailored two-piece"}];
+function giftLive(){return ["street","formal"].flatMap(t=>demoProducts[t].map((p,i)=>({p,t,i}))).filter(x=>String(x.p.category||"").trim().toLowerCase()==="gift box")}
+function renderGifts(){
+ const el=document.getElementById("giftProducts"),live=giftLive();
+ const list=live.length?live:GIFT_EXAMPLES.map((p,i)=>({p,i}));
+ el.innerHTML=list.map(({p,t,i})=>`<article class="product"><div style="font-size:56px;text-align:center;padding:34px 0;background:#101010">${p.img?`<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}">`:"🎁"}</div><div class="product-info"><small>${live.length?"":"EXAMPLE · "}${escapeHtml(String(p.gender||"").toUpperCase())}</small><h3>${escapeHtml(p.name)}</h3><ul style="font-size:12px;padding-left:18px;line-height:1.7">${String(p.description||"").split(",").filter(x=>x.trim()).map(x=>`<li>${escapeHtml(x.trim())}</li>`).join("")}</ul><p>${money(p.price)}</p>${live.length?`<button class="add" onclick="addToCart('${t}',${i})">ADD BOX TO BAG +</button>`:'<button class="add" disabled>COMING SOON</button>'}</div></article>`).join("");
+}
+const renderProductsBeforeGifts=renderProducts;
+renderProducts=function(type){renderProductsBeforeGifts(type);renderGifts()};
+renderGifts();
+</script>
+<script>
+const pick={};
+const rpBase=renderProducts;
+renderProducts=function(type){rpBase(type);document.querySelectorAll('.product button.add[onclick^="addToCart"]').forEach(b=>{
+ const [,t,i]=b.getAttribute("onclick").match(/'(\w+)',(\d+)/),p=demoProducts[t][i];
+ if(!p?.variants||b.previousElementSibling?.tagName==="SELECT")return;
+ const s=document.createElement("select");s.style.cssText="width:100%;padding:9px;margin-bottom:7px";s.setAttribute("aria-label","Size");
+ s.innerHTML='<option value="">Choose size</option>'+Object.entries(p.variants).map(([k,n])=>`<option value="${escapeHtml(k)}" ${n>0?"":"disabled"}>${escapeHtml(k)}${n>0?"":" (sold out)"}</option>`).join("");
+ s.value=pick[p.id]||"";s.onchange=()=>pick[p.id]=s.value;b.before(s);
+})};
+const atcBase=addToCart;
+addToCart=function(type,index){const p=demoProducts[type][index];if(!p?.variants)return atcBase(type,index);
+ const v=pick[p.id];if(!v){alert("Please choose a size first.");return}
+ atcBase(type,index);const item=cart.at(-1);item.variant=v;item.name+=` (${v})`;localSet("bag",cart)};
+const wtbBase=wishlistToBag;
+wishlistToBag=function(i){const p=localGet("wishlist")[i];if(!p?.variants)return wtbBase(i);showView(p.section);renderProducts(p.section);alert("Choose a size for "+p.name+" here.")};
+renderProducts("street");renderProducts("formal");
+</script>
+<script>
+// UK / US sizes. Stock is stored in UK sizes; only what the shopper sees changes.
+let sizeSystem="UK";try{sizeSystem=localStorage.getItem("weblime_sizes")||"UK"}catch(e){}
+// Women's clothing: US = UK - 4. Men's numeric sizes are the same in both.
+function showSize(label,gender){return String(label).replace(/\bUK ?(\d+)/g,(m,n)=>sizeSystem==="UK"?m:"US "+(gender==="For Her"?Number(n)-4:n))}
+function applySizes(){
+ const all=[...demoProducts.street,...demoProducts.formal];
+ document.querySelectorAll('select[aria-label="Size"]').forEach(s=>{
+  const p=all.find(x=>x.name===s.closest(".product").querySelector("h3").textContent);
+  [...s.options].forEach(o=>{if(o.value)o.textContent=showSize(o.value,p?.gender)+(o.disabled?" (sold out)":"")});
+ });
+ document.querySelectorAll("#cartItems span>b").forEach((b,i)=>{if(cart[i])b.textContent=showSize(cart[i].name,cart[i].gender)});
+ document.getElementById("sizeToggle").textContent="SIZES: "+sizeSystem;
+}
+function toggleSizes(){sizeSystem=sizeSystem==="UK"?"US":"UK";try{localStorage.setItem("weblime_sizes",sizeSystem)}catch(e){}applySizes()}
+const rpSizes=renderProducts;renderProducts=function(t){rpSizes(t);applySizes()};
+const rcSizes=renderCart;renderCart=function(){rcSizes();applySizes()};
+renderProducts("street");renderProducts("formal");
+</script>
+<script>
+// Option builder: the 12 colour-wheel colours, plus Black and White.
+const COLOURS={"Black":"#000","White":"#fff","Red":"#e10600","Red-Orange":"#ff5349","Orange":"#ff8c00","Yellow-Orange":"#ffae42","Yellow":"#ffe000","Yellow-Green":"#9acd32","Green":"#008a3c","Blue-Green":"#0d98ba","Blue":"#0047ab","Blue-Violet":"#5a4fcf","Violet":"#7f00ff","Red-Violet":"#c71585"};
+document.getElementById("pVariants").closest("label").insertAdjacentHTML("beforebegin",`<div class="form-wide form-actions"><input id="oSize" placeholder="Size, e.g. UK 10 or M" aria-label="Size"><select id="oColour" aria-label="Colour">${Object.keys(COLOURS).map(c=>`<option>${c}</option>`).join("")}</select><span id="oSwatch" style="width:28px;height:28px;border-radius:50%;border:1px solid #999;background:#000"></span><input id="oStock" type="number" min="0" step="1" placeholder="Stock" aria-label="Stock for this option"><button type="button" class="secondary-action" onclick="addOption()">ADD OPTION</button></div>`);
+document.getElementById("oColour").onchange=e=>document.getElementById("oSwatch").style.background=COLOURS[e.target.value];
+function addOption(){
+ const size=document.getElementById("oSize").value.trim(),stock=document.getElementById("oStock").value,field=document.getElementById("pVariants");
+ if(!size||/[,:]/.test(size)||!/^\d+$/.test(stock)){alert("Enter a size and a whole number for stock.");return}
+ const name=size+" "+document.getElementById("oColour").value;
+ const list=field.value.split(",").map(x=>x.trim()).filter(x=>x&&x.split(":")[0].trim()!==name);
+ field.value=[...list,name+":"+stock].join(", ");
+}
 </script>
 </body>
 </html>
