@@ -37,21 +37,79 @@
 #cartItems input{width:100%;max-width:420px;padding:12px;border:1px solid #bbb;margin:8px 0 14px}button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:800px){.admin-grid{grid-template-columns:repeat(2,1fr)}.admin-form{grid-template-columns:1fr}.admin-table{display:block;overflow-x:auto;white-space:nowrap}.city-grid,.country-grid{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.choice{min-height:330px;padding:22px}.landing h1{letter-spacing:-3px}.nav{gap:8px}}
 @media(max-width:520px){.topbar{padding:0 18px}.nav button:not(.cart){display:none}.landing{padding:45px 18px}.choice-grid{grid-template-columns:1fr}.choice{min-height:300px}.section{padding:30px 18px 55px}.city-grid,.country-grid{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{font-size:13px}}
+
+:root{--lime:#baff00;--red:#ed1234}
+body{background:#050505;color:#fff}
+.topbar{height:auto;min-height:104px;display:block;padding:0 3vw;background:#050505;color:#fff;border-bottom:1px solid #292929}
+.topline{height:39px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;font-size:12px;font-weight:bold}
+.topline em{color:var(--lime);font-style:normal}.topline button{border:0;background:none;color:#fff;font-weight:bold}
+.mainnav{min-height:65px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:40px;color:#fff;letter-spacing:-2px;white-space:nowrap}.logo span{color:var(--lime)}
+.nav{flex:1;display:flex;align-items:center;justify-content:center;gap:17px;flex-wrap:wrap}
+.nav button,.textbtn{color:#fff;font-size:11px;letter-spacing:.2px;padding:8px 0}.nav button:hover{color:var(--lime)}
+.nav .style-word{color:#ed1234}.nav .cart{border:0;padding:8px 0}
+.searchbox{background:#202024;border-radius:30px;padding:0 14px;display:flex;align-items:center;min-width:190px}
+.searchbox input{background:transparent;border:0;color:white;outline:0;padding:12px 7px;width:100%}
+.top-actions button{background:none;border:0;color:white;font-size:22px}
+.landing{padding:0;background:#050505}
+.hero-split{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.hero-half{height:380px;padding:32px 3vw;display:flex;align-items:flex-end;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.hero-half:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 70%)}
+.hero-half>*{position:relative}.hero-street{background-image:url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1400&q=85')}
+.hero-formal{background-image:url('https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1400&q=85')}
+.hero-half h2{font-size:clamp(38px,5vw,64px);line-height:.9;margin:9px 0;letter-spacing:-2px}.hero-half h2 em{color:var(--lime);font-style:normal}
+.hero-half p{font-weight:bold}.hero-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;background:#0009;padding:16px 22px;white-space:nowrap}
+.hero-center b{font-size:clamp(28px,4vw,48px);letter-spacing:-2px}.hero-center b span{color:var(--lime)}.hero-center p{margin:3px 0;font-weight:bold}
+.hero-button{border:1px solid var(--lime);border-radius:30px;padding:12px 19px;background:#050505;color:#fff;font-size:11px;font-weight:bold}.hero-button.lime{background:var(--lime);color:#050505}
+.benefits{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:18px 3vw;border-bottom:1px solid #292929}
+.benefit{display:flex;align-items:center;justify-content:center;gap:10px;border-right:1px solid #555}.benefit:last-child{border:0}
+.benefit i{font-style:normal;color:var(--lime);font-size:26px}.benefit b{font-size:12px}.benefit small{display:block;color:#ccc;font-size:10px;margin-top:4px}
+.promo-grid{display:grid;grid-template-columns:1.5fr 1fr .6fr;gap:12px;padding:14px 1.4vw}
+.promo{min-height:190px;border:1px solid #333;border-radius:13px;padding:20px;background:#111;overflow:hidden}
+.promo h2{font-size:clamp(25px,3vw,39px);margin:8px 0}.promo p{color:#ddd;max-width:260px}
+.style-promo{background:linear-gradient(90deg,#000e,#0003),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85') center/cover}
+.sale-promo{background:linear-gradient(90deg,#000d,#0003),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85') center/cover}
+.promo-side{display:grid;gap:9px}.promo-side .promo{min-height:90px;padding:13px}.promo-side p{font-size:11px;margin:6px 0}
+.red{color:var(--red)!important}.feature-title{padding:10px 2vw 0;font-size:20px}
+.popular-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 2vw 30px}
+.popular-card{min-height:130px;border-radius:10px;padding:16px;display:flex;align-items:end;background-size:cover;background-position:center;font-weight:bold}
+.popular-card span{background:#000a;padding:8px;border-radius:5px}
+.section{padding:36px 3vw 60px}.dark{background:#080808;color:white}
+.product{border-radius:9px;overflow:hidden}.add{border-radius:25px}
+.account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:900px}
+.account-panel{border:1px solid #ccc;border-radius:9px;padding:20px;background:white;color:#111}
+.account-panel input{width:100%;padding:12px;border:1px solid #ccc;margin:7px 0 12px}
+.account-panel button{padding:11px 15px;background:#080808;color:#fff;border:0;font-weight:bold;margin:3px}
+.account-panel .subtle{background:white;color:#111;border:1px solid #aaa}
+@media(max-width:900px){.mainnav{padding:8px 0}.nav{order:3;width:100%;justify-content:flex-start;gap:14px}.promo-grid{grid-template-columns:1fr 1fr}.promo-side{grid-column:1/-1;grid-template-columns:1fr 1fr}.benefits{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.topbar{padding:0 13px}.topline{font-size:10px}.topline .slogan{display:none}.logo{font-size:33px}.mainnav{gap:8px}.nav{overflow-x:auto;flex-wrap:nowrap}.nav button{white-space:nowrap;font-size:10px}.searchbox{min-width:120px;flex:1}.hero-split{grid-template-columns:1fr}.hero-half{height:260px}.hero-center{padding:9px 12px}.hero-center p{font-size:12px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit{justify-content:flex-start;border:0}.promo-grid{grid-template-columns:1fr}.promo-side{grid-template-columns:1fr 1fr}.popular-grid{grid-template-columns:repeat(2,1fr)}.account-grid{grid-template-columns:1fr}}
+
+/* phone menu and White Edition contrast */
+@media(max-width:520px){.nav button:not(.cart){display:inline-block}}
+.hero-formal:before{background:linear-gradient(0deg,#fffe,#fffb 65%,#fff3)}
+@media(max-width:600px){.nav{flex-basis:100%}.hero-center{display:none}}
 </style>
 </head>
 <body>
 <header class="topbar">
-<a class="logo" href="#" onclick="showView('home');return false">web<span>lime</span></a>
-<nav class="nav"><button onclick="showView('street')" class="textbtn">STREETWEAR</button><button onclick="showView('formal')" class="textbtn">FORMAL</button><button class="cart" onclick="showCart()">BAG (<span id="cartCount">0</span>)</button></nav>
-</header>
+<div class="topline"><span>🚚 &nbsp; Free delivery on orders over R999</span><span class="slogan">Two worlds. <em>One</em> wardrobe.</span><span><button onclick="showView('account')">Sign In</button> | <button onclick="showView('account')">Sign Up</button></span></div>
+<div class="mainnav"><a class="logo" href="#" onclick="showView('home');return false">web<span>lime</span></a>
+<nav class="nav"><button class="textbtn" onclick="showView('home')">HOME</button><button class="textbtn" onclick="showView('street')">STREETWEAR</button><button class="textbtn" onclick="showView('formal')">FORMAL</button><button class="textbtn" onclick="showView('specials')">SPECIALS</button><button class="textbtn" onclick="showView('style')">FIND MY <span class="style-word">STYLE</span></button><button class="textbtn" onclick="showView('wishlist')">WISHLIST</button><button class="textbtn" onclick="showView('addresses')">ADDRESSES</button><button class="textbtn" onclick="showView('account')">ORDERS</button><button class="cart" onclick="showCart()">BAG (<span id="cartCount">0</span>)</button></nav>
+<div class="searchbox">⌕ <input id="globalSearch" placeholder="Search products..." onkeydown="if(event.key==='Enter')searchProducts()"></div><div class="top-actions"><button onclick="showView('wishlist')">♡</button><button onclick="showCart()">♧</button></div></div></header>
 <main>
-<section id="home" class="view active landing">
-<div class="eyebrow">A DIFFERENT WAY TO DRESS</div><h1>Two worlds.<br>One wardrobe.</h1>
-<p class="intro">Choose your direction. Discover streetwear shaped by the world's cities, or formalwear inspired by Europe's style capitals.</p>
-<div class="choice-grid">
-<button class="choice street" onclick="showView('street')"><span class="small">THE BLACK EDITION</span><strong>STREETWEAR</strong><span class="go">EXPLORE STREETWEAR ↗</span></button>
-<button class="choice formal" onclick="showView('formal')"><span class="small">THE WHITE EDITION</span><strong>FORMAL</strong><span class="go">EXPLORE FORMAL ↗</span></button>
-</div></section>
+<section id="home" class="view active landing"><div class="hero-split">
+<div class="hero-half hero-street"><div><div class="eyebrow">THE BLACK EDITION</div><h2>THE<br><em>BLACK</em><br>EDITION</h2><p>Streetwear. Urban. Bold.</p><button class="hero-button" onclick="showView('street')">SHOP STREETWEAR →</button></div></div>
+<div class="hero-half hero-formal"><div><div class="eyebrow" style="color:#222">THE WHITE EDITION</div><h2 style="color:#080808">THE<br>WHITE<br>EDITION</h2><p style="color:#111">Formal. Classy. Timeless.</p><button class="hero-button" onclick="showView('formal')">SHOP FORMAL →</button></div></div>
+<div class="hero-center"><b>web<span>lime</span></b><p>Two worlds. <em style="color:var(--lime);font-style:normal">One</em> wardrobe.</p></div></div>
+<div class="benefits"><div class="benefit"><i>♧</i><div><b>Free Delivery</b><small>On orders over R999</small></div></div><div class="benefit"><i>◇</i><div><b>Secure Payments</b><small>Powered by Paystack</small></div></div><div class="benefit"><i>⟳</i><div><b>Easy Returns</b><small>7-Day Policy</small></div></div><div class="benefit"><i>♧</i><div><b>24/7 Support</b><small>We're here to help</small></div></div><div class="benefit"><i>☆</i><div><b>Premium Quality</b><small>Shop with confidence</small></div></div></div>
+<div class="promo-grid"><div class="promo style-promo"><h2>FIND MY <span class="red">STYLE</span></h2><p>Discover looks tailored to you.</p><button class="hero-button lime" onclick="showView('style')">TAKE THE STYLE QUIZ →</button></div>
+<div class="promo sale-promo"><h2>SPECIALS</h2><p>Discover selected offers and new arrivals.</p><button class="hero-button lime" onclick="showView('specials')">SHOP DEALS →</button></div>
+<div class="promo-side"><div class="promo"><h3>♙ &nbsp; Your Account</h3><p>View your orders and basket items.</p><button class="hero-button" onclick="showView('account')">SIGN IN / SIGN UP →</button></div><div class="promo"><h3>⌖ &nbsp; Delivery Addresses</h3><p>Manage your delivery locations.</p><button class="hero-button" onclick="showView('addresses')">MANAGE ADDRESSES →</button></div></div></div>
+<div class="feature-title"><b>Popular Categories</b></div><div class="popular-grid">
+<div class="popular-card" style="background-image:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=600&q=80')"><span>For Him →</span></div>
+<div class="popular-card" style="background-image:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80')"><span>For Her →</span></div>
+<div class="popular-card" style="background-image:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=600&q=80')"><span>20 Streetwear Collections →</span></div>
+<div class="popular-card" style="background-image:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80')"><span>46 Formal Countries →</span></div></div></section>
 <section id="street" class="view section dark">
 <button class="back" onclick="showView('home')">← BACK TO BOTH WORLDS</button><div class="section-head"><div><div class="eyebrow">THE BLACK EDITION</div><h1>Streetwear</h1></div><p>Urban essentials, expressive silhouettes and everyday pieces. Explore collections inspired by influential cities around the world.</p></div>
 <div class="pills"><button class="pill active" onclick="setGender('street','All',this)">ALL</button><button class="pill" onclick="setGender('street','For Him',this)">FOR HIM</button><button class="pill" onclick="setGender('street','For Her',this)">FOR HER</button></div>
@@ -63,6 +121,11 @@
 <div class="filterrow"><b style="font-size:11px;letter-spacing:1px">SHOP BY EUROPEAN COUNTRY</b><input class="search" id="formalSearch" placeholder="Search countries..." oninput="filterCategories('formal')"></div><div class="country-grid" id="countryGrid"></div><div class="products" id="formalProducts"></div>
 </section>
 <section id="cart" class="view section light"><button class="back" onclick="showView(lastShop)">← CONTINUE SHOPPING</button><div class="section-head"><div><div class="eyebrow">YOUR SELECTION</div><h1>Shopping bag</h1></div></div><div id="cartItems" class="empty">Your bag is empty.</div></section>
+<section id="specials" class="view section dark"><div class="section-head"><div><div class="eyebrow">LIMITED-TIME EDIT</div><h1>Specials</h1></div><p>Explore selected Weblime pieces and new arrivals.</p></div><div id="specialProducts" class="products"></div></section>
+<section id="style" class="view section dark"><div class="section-head"><div><div class="eyebrow">YOUR LOOK, YOUR RULES</div><h1>Find My <span class="red">Style</span></h1></div><p>Choose a direction and discover the collection.</p></div><div style="max-width:600px;border:1px solid #444;padding:22px;border-radius:10px"><h3>Choose your world</h3><div class="pills"><button class="pill active" onclick="setStyleChoice('street',this)">Streetwear</button><button class="pill" onclick="setStyleChoice('formal',this)">Formal</button></div><h3>Shopping for</h3><div class="pills"><button class="pill active" onclick="setStyleGender('All',this)">All</button><button class="pill" onclick="setStyleGender('For Him',this)">For Him</button><button class="pill" onclick="setStyleGender('For Her',this)">For Her</button></div><button class="hero-button lime" onclick="applyStyleChoice()">SHOW MY STYLE →</button></div></section>
+<section id="wishlist" class="view section light"><div class="section-head"><div><div class="eyebrow">SAVED FOR LATER</div><h1>Wishlist</h1></div></div><div id="wishlistItems" class="products"></div></section>
+<section id="account" class="view section light"><div class="section-head"><div><div class="eyebrow">YOUR WEBLIME ACCOUNT</div><h1>Sign In / Sign Up</h1></div><p>Use your customer account to view orders.</p></div><div class="account-grid"><div class="account-panel"><h2>Customer account</h2><label>Email</label><input id="customerEmail" type="email" placeholder="you@example.com"><label>Password</label><input id="customerPassword" type="password" placeholder="At least 6 characters"><button onclick="customerSignIn()">SIGN IN</button><button class="subtle" onclick="customerSignUp()">CREATE ACCOUNT</button><p id="customerMessage" style="font-size:12px;color:#a22"></p><button class="subtle" onclick="customerSignOut()">SIGN OUT</button></div><div class="account-panel"><h2>Your orders</h2><p id="customerOrdersMessage">Sign in to view orders.</p><div id="customerOrders"></div></div></div></section>
+<section id="addresses" class="view section light"><div class="section-head"><div><div class="eyebrow">DELIVERY DETAILS</div><h1>My Addresses</h1></div><p>Save delivery addresses on this device.</p></div><div class="account-grid"><div class="account-panel"><h2>Add address</h2><label>Full name</label><input id="addrName" placeholder="Full name"><label>Phone</label><input id="addrPhone" placeholder="+27"><label>Street address</label><input id="addrStreet" placeholder="Street and number"><label>Suburb</label><input id="addrSuburb" placeholder="Suburb"><label>City</label><input id="addrCity" placeholder="City"><label>Province</label><input id="addrProvince" placeholder="Province"><label>Postal code</label><input id="addrPostal" placeholder="Postal code"><button onclick="saveWeblimeAddress()">SAVE ADDRESS</button></div><div class="account-panel"><h2>Saved addresses</h2><div id="addressList"></div></div></div></section>
 <section id="admin" class="view section light"><div class="admin-wrap">
 <div class="admin-top"><div><div class="eyebrow">WEBLIME CONTROL ROOM</div><h1>Administrator</h1><p style="color:#777;margin:0">Manage the storefront from one place.</p></div><button class="admin-action" onclick="showView('home')">VIEW STOREFRONT ↗</button></div>
 <div class="admin-note" id="backendNotice"><b>Supabase connection:</b> Product catalogue, administrator sign-in and checkout use your Supabase project. Never put a service-role key in this website.</div>
@@ -111,7 +174,7 @@ function addToCart(type,index){const p=demoProducts[type][index];if(!p)return;ca
 function showCart(){showView("cart");renderCart();}
 function renderCart(){const el=document.getElementById("cartItems");if(!cart.length){el.className="empty";el.textContent="Your bag is empty.";return;}el.className="";el.innerHTML=cart.map((p,i)=>`<div style="display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #ddd;padding:15px 0"><span><b>${escapeHtml(p.name)}</b><br><small>${p.section==="street"?"Streetwear":"Formal"} · ${escapeHtml(p.gender||"")}</small></span><span>${money(p.price)} <button onclick="removeItem(${i})" style="margin-left:12px">Remove</button></span></div>`).join("")+`<h3>Total: ${money(cart.reduce((s,p)=>s+Number(p.price),0))}</h3><label for="checkoutEmail">Email address for your order</label><br><input id="checkoutEmail" type="email" placeholder="you@example.com" autocomplete="email"><br><button id="checkoutButton" class="admin-action" style="width:100%;max-width:420px;padding:15px" onclick="checkoutPaystack()">PROCEED TO SECURE PAYMENT</button><p style="color:#777;font-size:12px">Prices are displayed in South African rand (ZAR). Payment is processed securely by Paystack.</p>`;}
 function removeItem(i){cart.splice(i,1);document.getElementById("cartCount").textContent=cart.length;renderCart();updateAdminStats();}
-async function checkoutPaystack(){if(!db){alert("Payment service is unavailable.");return;}const email=document.getElementById("checkoutEmail")?.value.trim();if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Please enter a valid email address.");return;}if(!cart.length){alert("Your shopping bag is empty.");return;}const grouped=new Map();for(const p of cart){if(!p.id){alert("This is a sample product, not a live catalogue item. Please add a product published from the administrator portal before testing checkout.");return;}grouped.set(p.id,(grouped.get(p.id)||0)+1);}const items=Array.from(grouped,([id,quantity])=>({id,quantity}));const button=document.getElementById("checkoutButton");button.disabled=true;button.textContent="CONNECTING TO PAYSTACK…";try{const {data,error}=await db.functions.invoke("initialize-payment-",{body:{email,items}});if(error)throw error;if(!data?.authorization_url)throw new Error(data?.error||"Payment initialization failed.");window.location.assign(data.authorization_url);}catch(err){alert("Payment error: "+(err.message||"Please try again."));button.disabled=false;button.textContent="PROCEED TO SECURE PAYMENT";}}
+async function checkoutPaystack(){if(!db){alert("Payment service is unavailable.");return;}const email=document.getElementById("checkoutEmail")?.value.trim();if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Please enter a valid email address.");return;}if(!cart.length){alert("Your shopping bag is empty.");return;}const grouped=new Map();for(const p of cart){if(!p.id){alert("This is a sample product, not a live catalogue item. Please add a product published from the administrator portal before testing checkout.");return;}grouped.set(p.id,(grouped.get(p.id)||0)+1);}const items=Array.from(grouped,([id,quantity])=>({id,quantity}));const button=document.getElementById("checkoutButton");button.disabled=true;button.textContent="CONNECTING TO PAYSTACK…";try{const {data,error}=await db.functions.invoke("initialize-payment",{body:{email,items}});if(error)throw error;if(!data?.authorization_url)throw new Error(data?.error||"Payment initialization failed.");window.location.assign(data.authorization_url);}catch(err){alert("Payment error: "+(err.message||"Please try again."));button.disabled=false;button.textContent="PROCEED TO SECURE PAYMENT";}}
 function setLoginMessage(msg){document.getElementById("loginMessage").textContent=msg;}
 async function isCurrentUserAdmin(){if(!db||!signedInAdmin)return false;const {data,error}=await db.from("profiles").select("role").eq("id",signedInAdmin.id).single();return !error&&data?.role==="admin";}
 async function adminLogin(){if(!db){setLoginMessage("Supabase is not configured.");return;}const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;if(!email||!password){setLoginMessage("Enter your administrator email and password.");return;}setLoginMessage("Signing in…");const {data,error}=await db.auth.signInWithPassword({email,password});if(error){setLoginMessage(error.message);return;}signedInAdmin=data.user;if(!(await isCurrentUserAdmin())){await db.auth.signOut();signedInAdmin=null;setLoginMessage("This account is not authorised as a Weblime administrator.");return;}document.getElementById("adminLogin").hidden=true;document.getElementById("adminContent").hidden=false;document.getElementById("adminIdentity").textContent="Signed in as "+(signedInAdmin.email||"administrator");await loadProducts();renderAdminProducts();updateAdminStats();}
@@ -123,10 +186,81 @@ function editProduct(i){const p=adminProducts[i];if(!p?.id){alert("This sample i
 function cancelProductEdit(){editingProductId=null;document.getElementById("productForm").reset();document.getElementById("pStock").value=0;document.getElementById("productFormTitle").textContent="Add a product";document.getElementById("saveProductButton").textContent="SAVE PRODUCT";document.getElementById("cancelEditButton").hidden=true;}
 function renderAdminProducts(){const el=document.getElementById("adminProductTable");if(!el)return;if(!adminProducts.length){el.innerHTML='<p class="empty">No products in the live catalogue yet. Add your first product above.</p>';return;}el.innerHTML='<table class="admin-table"><thead><tr><th>PRODUCT</th><th>SECTION</th><th>DEPARTMENT</th><th>PRICE</th><th>STOCK</th><th>ACTION</th></tr></thead><tbody>'+adminProducts.map((p,i)=>`<tr><td>${escapeHtml(p.name)}</td><td>${p.section==="street"?"Streetwear":"Formal"}</td><td>${escapeHtml(p.gender||"")}</td><td>${money(p.price)}</td><td>${Number(p.stock||0)}</td><td><button class="secondary-action" onclick="editProduct(${i})">EDIT</button> <button class="danger" onclick="deleteProduct(${i})">DELETE</button></td></tr>`).join("")+"</tbody></table>";}
 async function deleteProduct(i){const p=adminProducts[i];if(!p?.id){alert("This sample item is not in the live database.");return;}if(!confirm("Permanently delete "+p.name+"?"))return;const {error}=await db.from("products").delete().eq("id",p.id);if(error){alert("Could not delete product: "+error.message);return;}if(editingProductId===p.id)cancelProductEdit();await loadProducts();renderAdminProducts();}
-async function loadOrders(){const msg=document.getElementById("ordersMessage"),el=document.getElementById("adminOrderTable");msg.textContent="Loading orders…";el.innerHTML="";const {data,error}=await db.from("orders").select("id,email,total,currency,status,paystack_reference,created_at").order("created_at",{ascending:false}).limit(100);if(error){msg.textContent="Orders could not be loaded. Check that an administrator SELECT policy exists on the orders table. ("+error.message+")";return;}msg.textContent=data.length+" order(s) found.";if(!data.length){el.innerHTML='<p class="empty">No orders to display yet.</p>';return;}el.innerHTML='<table class="admin-table"><thead><tr><th>REFERENCE</th><th>CUSTOMER</th><th>DATE</th><th>STATUS</th><th>TOTAL</th></tr></thead><tbody>'+data.map(o=>`<tr><td>${escapeHtml(o.paystack_reference)}</td><td>${escapeHtml(o.email)}</td><td>${new Date(o.created_at).toLocaleString()}</td><td>${escapeHtml(o.status)}</td><td>${money(o.total)}</td></tr>`).join("")+"</tbody></table>";}
+async function loadOrders(){const msg=document.getElementById("ordersMessage"),el=document.getElementById("adminOrderTable");msg.textContent="Loading orders…";el.innerHTML="";const {data,error}=await db.from("orders").select("id,email,total,currency,status,paystack_reference,created_at,customer_name,phone,delivery_address").order("created_at",{ascending:false}).limit(100);if(error){msg.textContent="Orders could not be loaded. Check that an administrator SELECT policy exists on the orders table. ("+error.message+")";return;}msg.textContent=data.length+" order(s) found.";if(!data.length){el.innerHTML='<p class="empty">No orders to display yet.</p>';return;}el.innerHTML='<table class="admin-table"><thead><tr><th>REFERENCE</th><th>CUSTOMER</th><th>DATE</th><th>STATUS</th><th>TOTAL</th><th>DELIVER TO</th></tr></thead><tbody>'+data.map(o=>`<tr><td>${escapeHtml(o.paystack_reference)}</td><td>${escapeHtml(o.email)}</td><td>${new Date(o.created_at).toLocaleString()}</td><td>${escapeHtml(o.status)}</td><td>${money(o.total)}</td><td>${escapeHtml([o.customer_name,o.phone,...["street","suburb","city","province","postal"].map(k=>o.delivery_address?.[k])].filter(Boolean).join(", "))}</td></tr>`).join("")+"</tbody></table>";}
 function updateAdminStats(){const a=document.getElementById("statProducts"),b=document.getElementById("statBag");if(a)a.textContent=adminProducts.length;if(b)b.textContent=cart.length;}
 makeCategories("street");makeCategories("formal");renderProducts("street");renderProducts("formal");
 if(!dbReady){document.getElementById("backendNotice").innerHTML="<b>Supabase setup needed:</b> Check the project URL, publishable key and Supabase JavaScript library.";}else{loadProducts().catch(console.error);db.auth.getSession().then(async({data})=>{if(data.session){signedInAdmin=data.session.user;if(await isCurrentUserAdmin()){document.getElementById("adminLogin").hidden=true;document.getElementById("adminContent").hidden=false;document.getElementById("adminIdentity").textContent="Signed in as "+(signedInAdmin.email||"administrator");await loadProducts();}}});}
+</script>
+<script>
+let customerUser=null,styleChoice="street",styleGenderChoice="All";
+function localGet(k){try{return JSON.parse(localStorage.getItem("weblime_"+k)||"[]")}catch(e){return []}}
+function localSet(k,v){localStorage.setItem("weblime_"+k,JSON.stringify(v))}
+function setStyleChoice(v,b){styleChoice=v;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
+function setStyleGender(v,b){styleGenderChoice=v;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
+function applyStyleChoice(){gender[styleChoice]=styleGenderChoice;showView(styleChoice);renderProducts(styleChoice)}
+function saveWishlist(type,index){const p=demoProducts[type]?.[index];if(!p)return;let a=localGet("wishlist");const key=(p.id||p.name)+type;if(a.some(x=>x._key===key))a=a.filter(x=>x._key!==key);else a.push({...p,section:type,_key:key});localSet("wishlist",a);renderWishlist();alert("Wishlist updated.")}
+function renderWishlist(){const el=document.getElementById("wishlistItems");if(!el)return;const a=localGet("wishlist");el.innerHTML=a.map((p,i)=>`<article class="product"><img src="${escapeHtml(p.img||"")}" alt="${escapeHtml(p.name)}"><div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${money(p.price)}</p><button class="add" onclick="wishlistToBag(${i})">ADD TO BAG +</button><button class="add" onclick="removeWishlist(${i})">REMOVE</button></div></article>`).join("")||'<p class="empty">Your wishlist is empty. Save a product you love.</p>'}
+function removeWishlist(i){let a=localGet("wishlist");a.splice(i,1);localSet("wishlist",a);renderWishlist()}
+function wishlistToBag(i){const p=localGet("wishlist")[i];if(!p)return;cart.push({...p});document.getElementById("cartCount").textContent=cart.length;localSet("bag",cart);renderCart()}
+function customerMsg(t){document.getElementById("customerMessage").textContent=t}
+async function customerSignUp(){if(!db){customerMsg("Account service unavailable.");return}const email=document.getElementById("customerEmail").value.trim(),password=document.getElementById("customerPassword").value;if(!email||password.length<6){customerMsg("Enter a valid email and password of at least 6 characters.");return}const {data,error}=await db.auth.signUp({email,password});if(error){customerMsg(error.message);return}customerUser=data.user||null;customerMsg(data.session?"Account created.":"Check your email to confirm your account, then sign in.")}
+async function customerSignIn(){if(!db){customerMsg("Account service unavailable.");return}const email=document.getElementById("customerEmail").value.trim(),password=document.getElementById("customerPassword").value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error){customerMsg(error.message);return}customerUser=data.user;customerMsg("Signed in as "+customerUser.email);loadCustomerOrders()}
+async function customerSignOut(){if(db)await db.auth.signOut();customerUser=null;customerMsg("Signed out.");document.getElementById("customerOrdersMessage").textContent="Sign in to view orders.";document.getElementById("customerOrders").innerHTML=""}
+async function loadCustomerOrders(){if(!customerUser||!db)return;const m=document.getElementById("customerOrdersMessage"),el=document.getElementById("customerOrders");m.textContent="Loading orders…";const {data,error}=await db.from("orders").select("id,email,total,status,created_at").eq("email",customerUser.email).order("created_at",{ascending:false}).limit(50);if(error){m.textContent="Order history is not available. Customer-level read access must be configured in Supabase.";return}m.textContent=data.length+" order(s) found.";el.innerHTML=data.map(o=>`<p style="border-bottom:1px solid #ddd;padding:9px 0"><b>${escapeHtml(o.status||"Order")}</b><br><small>${new Date(o.created_at).toLocaleDateString()} · ${money(o.total)}</small></p>`).join("")||"No orders found."}
+function addressStorageKey(){return "addresses_"+(customerUser?.id||"guest")}
+function renderWeblimeAddresses(){const el=document.getElementById("addressList");if(!el)return;const a=localGet(addressStorageKey());el.innerHTML=a.map((x,i)=>`<p style="border-bottom:1px solid #ddd;padding:10px 0"><b>${escapeHtml(x.name)}</b><br>${escapeHtml(x.street)}, ${escapeHtml(x.suburb)}<br>${escapeHtml(x.city)}, ${escapeHtml(x.province)} ${escapeHtml(x.postal)}<br>${escapeHtml(x.phone)}<br><button class="subtle" onclick="removeWeblimeAddress(${i})">REMOVE</button></p>`).join("")||'<p class="empty">No addresses saved yet.</p>'}
+function saveWeblimeAddress(){const x={name:addrName.value.trim(),phone:addrPhone.value.trim(),street:addrStreet.value.trim(),suburb:addrSuburb.value.trim(),city:addrCity.value.trim(),province:addrProvince.value.trim(),postal:addrPostal.value.trim()};if(!x.name||!x.phone||!x.street||!x.city){alert("Enter your name, phone, street address and city.");return}const a=localGet(addressStorageKey());a.push(x);localSet(addressStorageKey(),a);["addrName","addrPhone","addrStreet","addrSuburb","addrCity","addrProvince","addrPostal"].forEach(id=>document.getElementById(id).value="");renderWeblimeAddresses();alert("Address saved on this device.")}
+function removeWeblimeAddress(i){const a=localGet(addressStorageKey());a.splice(i,1);localSet(addressStorageKey(),a);renderWeblimeAddresses()}
+function renderSpecialProducts(){const el=document.getElementById("specialProducts");if(!el)return;const a=[...demoProducts.street,...demoProducts.formal];el.innerHTML=a.map(p=>`<article class="product"><img src="${escapeHtml(p.img||"")}" alt="${escapeHtml(p.name)}"><div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>${money(p.price)}</p></div></article>`).join("")||'<p class="empty">New specials will appear here.</p>'}
+function searchProducts(){const q=document.getElementById("globalSearch").value.trim().toLowerCase();if(!q)return;const match=["street","formal"].find(t=>demoProducts[t].some(p=>(p.name+" "+(p.category||"")).toLowerCase().includes(q)));if(match){showView(match);renderProducts(match)}else{showView("specials");document.getElementById("specialProducts").innerHTML='<p class="empty">No matching product found.</p>'}}
+/* Wishlist controls are added to each product card after its normal Add to Bag action. */
+const renderProductsOriginal=renderProducts;
+renderProducts=function(type){renderProductsOriginal(type);const target=document.getElementById(type==="street"?"streetProducts":"formalProducts");target.querySelectorAll(".product").forEach(card=>{const i=Number(card.querySelector(".add").getAttribute("onclick").match(/(\d+)\)/)[1]);const btn=document.createElement("button");btn.className="add";btn.style.marginTop="7px";btn.textContent="♡ SAVE TO WISHLIST";btn.onclick=()=>saveWishlist(type,i);card.querySelector(".product-info").appendChild(btn)});renderSpecialProducts()}
+const addToCartOriginal=addToCart;
+addToCart=function(type,index){addToCartOriginal(type,index);localSet("bag",cart)}
+const removeItemOriginal=removeItem;
+removeItem=function(i){removeItemOriginal(i);localSet("bag",cart)}
+cart=localGet("bag");document.getElementById("cartCount").textContent=cart.length;
+renderProducts("street");renderProducts("formal");renderWishlist();renderWeblimeAddresses();renderSpecialProducts();
+if(db){db.auth.getUser().then(({data})=>{if(data?.user){customerUser=data.user;loadCustomerOrders()}})}
+
+</script>
+<script>
+const DF=[["name","Full name","name"],["phone","Phone","tel"],["street","Street address","street-address"],["suburb","Suburb","address-level3"],["city","City","address-level2"],["province","Province","address-level1"],["postal","Postal code","postal-code"]];
+const renderCartBase=renderCart;
+renderCart=function(){
+ const keep={};document.querySelectorAll("#cartItems input").forEach(x=>keep[x.id]=x.value);
+ renderCartBase();if(!cart.length)return;
+ const el=document.getElementById("cartItems"),sub=cart.reduce((s,p)=>s+Number(p.price),0),fee=sub>999?0:199;
+ el.querySelector("h3").innerHTML=`<small>Items: ${money(sub)}<br>Delivery: ${fee?money(fee):"Free"}</small><br>Total: ${money(sub+fee)}`;
+ const saved=localGet(addressStorageKey()).at(-1)||{};
+ document.getElementById("checkoutButton").insertAdjacentHTML("beforebegin",DF.map(([k,l,a])=>`<input id="co_${k}" placeholder="${l}" aria-label="${l}" autocomplete="${a}" value="${escapeHtml(saved[k]||"")}"><br>`).join(""));
+ for(const id in keep){const x=document.getElementById(id);if(x&&keep[id])x.value=keep[id]}
+};
+checkoutPaystack=async function(){
+ if(!db){alert("Payment service is unavailable.");return}
+ const email=document.getElementById("checkoutEmail").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Please enter a valid email address.");return}
+ const delivery=Object.fromEntries(DF.map(([k])=>[k,document.getElementById("co_"+k).value.trim()]));
+ if(["name","phone","street","city","postal"].some(k=>!delivery[k])){alert("Please complete your delivery details.");return}
+ if(cart.some(p=>!p.id)){alert("Your bag has a sample product that can't be bought. Please remove it.");return}
+ const q={};cart.forEach(p=>q[p.id]=(q[p.id]||0)+1);
+ const b=document.getElementById("checkoutButton");b.disabled=true;b.textContent="CONNECTING TO PAYSTACK…";
+ try{
+  const {data,error}=await db.functions.invoke("initialize-payment",{body:{email,delivery,items:Object.entries(q).map(([id,quantity])=>({id,quantity}))}});
+  if(error){const d=await error.context?.json?.().catch(()=>null);throw new Error(d?.error||error.message)}
+  if(!data?.authorization_url)throw new Error("Payment could not start.");
+  location.assign(data.authorization_url);
+ }catch(e){alert("Payment error: "+e.message);b.disabled=false;b.textContent="PROCEED TO SECURE PAYMENT"}
+};
+// Back from Paystack: empty the bag only once payment is confirmed.
+(async()=>{
+ const ref=new URLSearchParams(location.search).get("reference");if(!ref||!db)return;
+ const {data}=await db.functions.invoke("initialize-payment",{body:{verify:ref}});
+ history.replaceState(null,"",location.pathname);
+ if(data?.paid){cart=[];localSet("bag",cart);document.getElementById("cartCount").textContent=0;alert("Payment received. Thank you! Your reference is "+ref)}
+ else alert("We couldn't confirm your payment yet. If you were charged, please contact us with reference "+ref);
+})();
 </script>
 </body>
 </html>
