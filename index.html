@@ -493,6 +493,21 @@ async function wlSetDefaultAddress(i){
  wlSavedAddresses=wlSavedAddresses.map(function(x,n){return Object.assign({},x,{is_default:n===i})});
  localSet(addressStorageKey(),wlSavedAddresses);renderWeblimeAddresses();
 }
+async function saveWeblimeAddress(){
+ const val=function(id){return document.getElementById(id).value.trim()};
+ const row={label:"Home",name:val("addrName"),phone:val("addrPhone"),street:val("addrStreet"),suburb:val("addrSuburb"),city:val("addrCity"),province:val("addrProvince"),postal:val("addrPostal")};
+ if(!row.name||!row.phone||!row.street||!row.city||!row.postal){alert("Enter your name, phone, street address, city and postal code.");return}
+ if(customerUser&&db){
+  const result=await db.from("customer_addresses").insert(Object.assign({user_id:customerUser.id,is_default:wlSavedAddresses.length===0},row)).select().single();
+  if(result.error){alert("Address could not be saved: "+result.error.message);return}
+  wlSavedAddresses.unshift(result.data);localSet(addressStorageKey(),wlSavedAddresses);
+ }else{
+  wlSavedAddresses.unshift(row);localSet(addressStorageKey(),wlSavedAddresses);
+  alert("Saved on this device. Sign in to sync addresses across devices.");
+ }
+ ["addrName","addrPhone","addrStreet","addrSuburb","addrCity","addrProvince","addrPostal"].forEach(function(id){document.getElementById(id).value=""});
+ renderWeblimeAddresses();
+}
 async function removeWeblimeAddress(i){
  const item=wlSavedAddresses[i];if(!item)return;
  if(customerUser&&db&&item.id){
@@ -506,7 +521,7 @@ async function removeWeblimeAddress(i){
 async function customerSignUp(){
  if(!db){customerMsg("Account service unavailable.");return}
  const email=document.getElementById("customerEmail").value.trim(),password=document.getElementById("customerPassword").value;
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||password.length<6){customerMsg("Enter a valid email and a password of at least 6 characters.");return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<6){customerMsg("Enter a valid email and a password of at least 6 characters.");return}
  const result=await db.auth.signUp({email:email,password:password});
  if(result.error){customerMsg(result.error.message);return}
  customerUser=result.data.session?result.data.user:null;
@@ -525,7 +540,7 @@ async function customerSignIn(){
 async function customerResetPassword(){
  if(!db){customerMsg("Account service unavailable.");return}
  const email=document.getElementById("customerEmail").value.trim();
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){customerMsg("Enter your account email first.");return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){customerMsg("Enter your account email first.");return}
  const result=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
  customerMsg(result.error?result.error.message:"Password reset email sent. Check your inbox.");
 }
@@ -575,6 +590,13 @@ function searchProducts(){
 </script>
 
 <script>
+
+// Keep the account bag summary in step with the main bag controls.
+const wlBaseAddToCart=addToCart;
+addToCart=function(type,index){wlBaseAddToCart(type,index);wlRenderAccountBag()};
+const wlBaseRemoveItem=removeItem;
+removeItem=function(i){wlBaseRemoveItem(i);wlRenderAccountBag()};
+
 const wlOriginalRenderCart=renderCart;
 renderCart=function(){
  wlOriginalRenderCart();
