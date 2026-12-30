@@ -610,5 +610,32 @@ renderCart=function(){
  });
 };
 </script>
+
+<script>
+/* Weblime final customer-flow sync: keep wishlist products and account bag in sync after async catalogue loads. */
+const wlBaseLoadProducts=loadProducts;
+loadProducts=async function(){
+ await wlBaseLoadProducts();
+ if(db){
+  const auth=await db.auth.getUser();
+  if(auth.data&&auth.data.user)customerUser=auth.data.user;
+ }
+ await wlLoadWishlist();
+};
+const wlBaseAddToCartFinal=addToCart;
+addToCart=function(type,index){
+ wlBaseAddToCartFinal(type,index);
+ localSet("bag",cart);
+ wlRenderAccountBag();
+};
+const wlBaseRemoveItemFinal=removeItem;
+removeItem=function(index){
+ wlBaseRemoveItemFinal(index);
+ localSet("bag",cart);
+ wlRenderAccountBag();
+};
+wlRenderAccountBag();
+loadProducts().catch(function(error){console.warn("Catalogue refresh failed",error)});
+</script>
 </body>
 </html>
