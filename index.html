@@ -289,7 +289,7 @@ const fsBox=document.getElementById("styleQuiz");
 const fsBtn=(label,fn)=>`<button class="pill" style="display:block;width:100%;text-align:left;margin:8px 0;font-size:14px" onclick="${fn}">${label}</button>`;
 function fsDraw(){
  const n=fs.answers.length;
- if(!fs.who){fsBox.innerHTML="<h3>Choose your edition</h3>"+fsBtn("The Street Edit (streetwear)","fsWorld('street')")+fsBtn("The Tailored Edit (formal)","fsWorld('formal')")+(fs.picked?"<h3>Shopping for</h3>"+fsBtn("For Him","fsWho('For Him')")+fsBtn("For Her","fsWho('For Her')"):"");return}
+ if(!fs.who){fsBox.innerHTML="<h3>Choose your edition</h3>"+fsBtn("The Street Edit (streetwear)","fsWorld('street')")+fsBtn("The Tailored Edit (formal)","fsWorld('formal')")+(fs.picked?"<h3>Shopping for</h3>"+fsBtn("For Him","fsWho('For Him')")+fsBtn("For Her","fsWho('For Her')")+fsBtn("← Change edition","fsBack()"):"");return}
  if(n<7){const [q,a]=FQ[n];
   // rotate answers so the same archetype isn't always in the same spot
   fsBox.innerHTML=`<small>Question ${n+1} of 7</small><h3>${q}</h3>`+a.map((_,i)=>(i+n)%4).map(i=>fsBtn(a[i],`fsAnswer(${i})`)).join("")+`<button class="back" style="margin-top:14px" onclick="fsBack()">← Back</button>`;return}
@@ -446,6 +446,15 @@ function wlRenderAccountBag(){
 }
 async function wlLoadAddresses(){
  if(customerUser&&db){
+  const guest=localGet("addresses_guest");
+  if(guest.length){
+   const rows=guest.filter(function(x){return x.name&&x.phone&&x.street&&x.city}).map(function(x){return {user_id:customerUser.id,label:x.label||"Home",name:x.name,phone:x.phone,street:x.street,suburb:x.suburb||null,city:x.city,province:x.province||null,postal:x.postal||null,is_default:false}});
+   if(rows.length){
+    const moved=await db.from("customer_addresses").insert(rows);
+    if(!moved.error)localSet("addresses_guest",[]);
+    else console.warn("Guest address migration deferred",moved.error);
+   }
+  }
   const result=await db.from("customer_addresses").select("*").eq("user_id",customerUser.id).order("is_default",{ascending:false}).order("created_at",{ascending:false});
   if(result.error){console.warn("Address sync failed",result.error);wlSavedAddresses=localGet(addressStorageKey())}
   else{wlSavedAddresses=result.data||[];localSet(addressStorageKey(),wlSavedAddresses)}
@@ -563,6 +572,21 @@ function searchProducts(){
   else{await wlLoadAddresses();await wlLoadWishlist()}
  });else{wlLoadAddresses();wlLoadWishlist()}
 })();
+</script>
+
+<script>
+const wlOriginalRenderCart=renderCart;
+renderCart=function(){
+ wlOriginalRenderCart();
+ if(!cart.length)return;
+ const list=(typeof wlSavedAddresses!=="undefined"&&customerUser)?wlSavedAddresses:localGet(addressStorageKey());
+ const chosen=list.find(function(x){return x.is_default})||list[0]||list[list.length-1];
+ if(!chosen)return;
+ ["name","phone","street","suburb","city","province","postal"].forEach(function(k){
+  const input=document.getElementById("co_"+k);
+  if(input&&!input.value)input.value=chosen[k]||"";
+ });
+};
 </script>
 </body>
 </html>
