@@ -130,7 +130,7 @@ body{background:#050505;color:#fff}
 <section id="contact" class="view section light"><h1>Contact us</h1><div style="max-width:650px;line-height:1.7"><p>Email: [add your email]</p><p>WhatsApp: [add your number]</p><p>Hours: [add your hours]</p><p>Business name and address: [add your details]</p></div></section>
 <section id="wishlist" class="view section light"><div class="section-head"><div><div class="eyebrow">SAVED FOR LATER</div><h1>Wishlist</h1></div></div><div id="wishlistItems" class="products"></div></section>
 <section id="account" class="view section light"><div class="section-head"><div><div class="eyebrow">YOUR WEBLIME ACCOUNT</div><h1>Sign In / Sign Up</h1></div><p>Use your customer account to view orders.</p></div><div class="account-grid"><div class="account-panel"><h2>Customer account</h2><label>Email</label><input id="customerEmail" type="email" placeholder="you@example.com"><label>Password</label><input id="customerPassword" type="password" placeholder="At least 6 characters"><button onclick="customerSignIn()">SIGN IN</button><button class="subtle" onclick="customerSignUp()">CREATE ACCOUNT</button><p id="customerMessage" style="font-size:12px;color:#a22"></p><button class="subtle" onclick="customerSignOut()">SIGN OUT</button></div><div class="account-panel"><h2>Your orders</h2><p id="customerOrdersMessage">Sign in to view orders.</p><div id="customerOrders"></div></div></div></section>
-<section id="addresses" class="view section light"><div class="section-head"><div><div class="eyebrow">DELIVERY DETAILS</div><h1>My Addresses</h1></div><p>Save delivery addresses on this device.</p></div><div class="account-grid"><div class="account-panel"><h2>Add address</h2><label>Full name</label><input id="addrName" placeholder="Full name"><label>Phone</label><input id="addrPhone" placeholder="+27"><label>Street address</label><input id="addrStreet" placeholder="Street and number"><label>Suburb</label><input id="addrSuburb" placeholder="Suburb"><label>City</label><input id="addrCity" placeholder="City"><label>Province</label><input id="addrProvince" placeholder="Province"><label>Postal code</label><input id="addrPostal" placeholder="Postal code"><button onclick="saveWeblimeAddress()">SAVE ADDRESS</button></div><div class="account-panel"><h2>Saved addresses</h2><div id="addressList"></div></div></div></section>
+<section id="addresses" class="view section light"><div class="section-head"><div><div class="eyebrow">DELIVERY DETAILS</div><h1>My Addresses</h1></div><p>Save addresses to your account and access them across devices. Guest addresses stay on this device.</p></div><div class="account-grid"><div class="account-panel"><h2>Add address</h2><label>Full name</label><input id="addrName" placeholder="Full name"><label>Phone</label><input id="addrPhone" placeholder="+27"><label>Street address</label><input id="addrStreet" placeholder="Street and number"><label>Suburb</label><input id="addrSuburb" placeholder="Suburb"><label>City</label><input id="addrCity" placeholder="City"><label>Province</label><input id="addrProvince" placeholder="Province"><label>Postal code</label><input id="addrPostal" placeholder="Postal code"><button onclick="saveWeblimeAddress()">SAVE ADDRESS</button></div><div class="account-panel"><h2>Saved addresses</h2><div id="addressList"></div></div></div></section>
 <section id="admin" class="view section light"><div class="admin-wrap">
 <div class="admin-top"><div><div class="eyebrow">WEBLIME CONTROL ROOM</div><h1>Administrator</h1><p style="color:#777;margin:0">Manage the storefront from one place.</p></div><button class="admin-action" onclick="showView('home')">VIEW STOREFRONT ↗</button></div>
 <div class="admin-note" id="backendNotice"><b>Supabase connection:</b> Product catalogue, administrator sign-in and checkout use your Supabase project. Never put a service-role key in this website.</div>
@@ -300,7 +300,7 @@ function fsDraw(){
 function fsWorld(w){fs.world=w;fs.picked=true;fsDraw();[...fsBox.querySelectorAll("button")].slice(0,2).forEach((b,i)=>b.classList.toggle("active",i===(w==="street"?0:1)))}
 function fsWho(w){fs.who=w;fsDraw()}
 function fsAnswer(i){fs.answers.push(i);fsDraw()}
-function fsBack(){if(fs.answers.length)fs.answers.pop();else fs.who="";fsDraw()}
+function fsBack(){if(fs.answers.length)fs.answers.pop();else if(fs.who)fs.who="";else if(fs.picked)fs.picked=false;fsDraw()}
 function fsReset(){fs={world:"street",who:"",answers:[]};fsDraw()}
 function fsShop(place){
  const t=fs.world;selected[t]=place;showView(t);
@@ -375,6 +375,194 @@ function addOption(){
  const list=field.value.split(",").map(x=>x.trim()).filter(x=>x&&x.split(":")[0].trim()!==name);
  field.value=[...list,name+":"+stock].join(", ");
 }
+</script>
+<script>
+/* Customer feature hardening: account-synced wishlist and delivery addresses. */
+let wlCustomerWishlist=[];
+let wlSavedAddresses=[];
+function wlKey(p){return String(p.id||p.name)+":"+String(p.section||"")}
+function wlFindProduct(id){return ["street","formal"].flatMap(function(t){return demoProducts[t]}).find(function(p){return p.id===id})}
+async function wlLoadWishlist(){
+ const guest=localGet("wishlist");
+ if(!customerUser||!db){wlCustomerWishlist=guest;renderWishlist();return}
+ const live=guest.filter(function(p){return !!p.id});
+ if(live.length){
+  const rows=live.map(function(p){return {user_id:customerUser.id,product_id:p.id}});
+  const moved=await db.from("customer_wishlist").upsert(rows,{onConflict:"user_id,product_id",ignoreDuplicates:true});
+  if(!moved.error)localSet("wishlist",guest.filter(function(p){return !p.id}));
+ }
+ const result=await db.from("customer_wishlist").select("product_id").eq("user_id",customerUser.id);
+ if(result.error){wlCustomerWishlist=guest;renderWishlist();console.warn(result.error);return}
+ const cloud=(result.data||[]).map(function(x){return wlFindProduct(x.product_id)}).filter(Boolean);
+ const local=localGet("wishlist").filter(function(p){return !p.id});
+ wlCustomerWishlist=cloud.concat(local).filter(function(p,i,a){return a.findIndex(function(x){return wlKey(x)===wlKey(p)})===i});
+ renderWishlist();
+}
+async function saveWishlist(type,index){
+ const p=demoProducts[type]&&demoProducts[type][index];if(!p)return;
+ const item=Object.assign({},p,{section:type}),key=wlKey(item);
+ const exists=wlCustomerWishlist.some(function(x){return wlKey(x)===key});
+ if(customerUser&&db&&p.id){
+  const result=exists
+   ?await db.from("customer_wishlist").delete().eq("user_id",customerUser.id).eq("product_id",p.id)
+   :await db.from("customer_wishlist").insert({user_id:customerUser.id,product_id:p.id});
+  if(result.error){alert("Wishlist update failed: "+result.error.message);return}
+ }else{
+  const local=localGet("wishlist");
+  localSet("wishlist",exists?local.filter(function(x){return wlKey(x)!==key}):local.concat([item]));
+ }
+ wlCustomerWishlist=exists?wlCustomerWishlist.filter(function(x){return wlKey(x)!==key}):wlCustomerWishlist.concat([item]);
+ renderWishlist();
+}
+function renderWishlist(){
+ const el=document.getElementById("wishlistItems");if(!el)return;
+ el.innerHTML=wlCustomerWishlist.map(function(p,i){
+  const options=p.variants&&Object.keys(p.variants).length
+   ?'<select id="wishVariant_'+i+'" aria-label="Choose size or colour" style="width:100%;padding:9px;margin-bottom:7px"><option value="">Choose size / colour</option>'+
+    Object.entries(p.variants).map(function(entry){return '<option value="'+escapeHtml(entry[0])+'" '+(Number(entry[1])>0?'':'disabled')+'>'+escapeHtml(entry[0])+(Number(entry[1])>0?'':' (sold out)')+'</option>'}).join("")+'</select>'
+   :"";
+  return '<article class="product"><img src="'+escapeHtml(p.img||p.image_url||"")+'" alt="'+escapeHtml(p.name)+'" loading="lazy"><div class="product-info"><h3>'+escapeHtml(p.name)+'</h3><p>'+money(p.price)+'</p>'+options+'<button class="add" onclick="wishlistToBag('+i+')">ADD TO BAG +</button><button class="add" onclick="removeWishlist('+i+')">REMOVE</button></div></article>';
+ }).join("")||'<p class="empty">Your wishlist is empty. Save a product you love.</p>';
+}
+async function removeWishlist(i){
+ const p=wlCustomerWishlist[i];if(!p)return;
+ if(customerUser&&db&&p.id){
+  const result=await db.from("customer_wishlist").delete().eq("user_id",customerUser.id).eq("product_id",p.id);
+  if(result.error){alert("Could not remove item: "+result.error.message);return}
+ }else localSet("wishlist",localGet("wishlist").filter(function(x){return wlKey(x)!==wlKey(p)}));
+ wlCustomerWishlist.splice(i,1);renderWishlist();
+}
+function wishlistToBag(i){
+ const p=wlCustomerWishlist[i];if(!p)return;
+ const variant=document.getElementById("wishVariant_"+i)?.value||"";
+ if(p.variants&&Object.keys(p.variants).length&&!variant){alert("Choose a size or colour first.");return}
+ cart.push(Object.assign({},p,{section:p.section||"street"},variant?{variant:variant,name:p.name+" ("+variant+")"}:{}));
+ document.getElementById("cartCount").textContent=cart.length;localSet("bag",cart);renderCart();wlRenderAccountBag();
+ alert(p.name+" added to your bag.");
+}
+function wlRenderAccountBag(){
+ const el=document.getElementById("accountBag");if(!el)return;
+ el.innerHTML=cart.length?cart.map(function(p){return '<p style="border-bottom:1px solid #ddd;padding:7px 0"><b>'+escapeHtml(p.name)+'</b><br><small>'+money(p.price)+'</small></p>'}).join("")+'<button class="subtle" onclick="showCart()">VIEW BAG ('+cart.length+')</button>':'<p class="empty">Your bag is empty.</p>';
+}
+async function wlLoadAddresses(){
+ if(customerUser&&db){
+  const result=await db.from("customer_addresses").select("*").eq("user_id",customerUser.id).order("is_default",{ascending:false}).order("created_at",{ascending:false});
+  if(result.error){console.warn("Address sync failed",result.error);wlSavedAddresses=localGet(addressStorageKey())}
+  else{wlSavedAddresses=result.data||[];localSet(addressStorageKey(),wlSavedAddresses)}
+ }else wlSavedAddresses=localGet(addressStorageKey());
+ renderWeblimeAddresses();
+}
+function renderWeblimeAddresses(){
+ const el=document.getElementById("addressList");if(!el)return;
+ el.innerHTML=wlSavedAddresses.map(function(x,i){
+  return '<p style="border-bottom:1px solid #ddd;padding:10px 0"><b>'+escapeHtml(x.label||"Address")+': '+escapeHtml(x.name)+'</b>'+(x.is_default?' · <strong>DEFAULT</strong>':'')+'<br>'+escapeHtml(x.street)+', '+escapeHtml(x.suburb||"")+'<br>'+escapeHtml(x.city)+', '+escapeHtml(x.province||"")+' '+escapeHtml(x.postal||"")+'<br>'+escapeHtml(x.phone)+'<br><button class="subtle" onclick="wlSetDefaultAddress('+i+')">MAKE DEFAULT</button> <button class="subtle" onclick="removeWeblimeAddress('+i+')">REMOVE</button></p>';
+ }).join("")||'<p class="empty">No addresses saved yet.</p>';
+}
+async function saveWeblimeAddress(){
+ const val=function(id){return document.getElementById(id).value.trim()};
+ const row={label:"Home",name:val("addrName"),phone:val("addrPhone"),street:val("addrStreet"),suburb:val("addrSuburb"),city:val("addrCity"),province:val("addrProvince"),postal:val("addrPostal")};
+ if(!row.name||!row.phone||!row.street||!row.city||!row.postal){alert("Enter your name, phone, street address, city and postal code.");return}
+ if(customerUser&&db){
+  const result=await db.from("customer_addresses").insert(Object.assign({user_id:customerUser.id,is_default:wlSavedAddresses.length===0},row)).select().single();
+  if(result.error){alert("Address could not be saved: "+result.error.message);return}
+  wlSavedAddresses.unshift(result.data);localSet(addressStorageKey(),wlSavedAddresses);
+ }else{
+  wlSavedAddresses.unshift(row);localSet(addressStorageKey(),wlSavedAddresses);
+  alert("Saved on this device. Sign in to sync addresses across devices.");
+ }
+ ["addrName","addrPhone","addrStreet","addrSuburb","addrCity","addrProvince","addrPostal"].forEach(function(id){document.getElementById(id).value=""});
+ renderWeblimeAddresses();
+}
+async function wlSetDefaultAddress(i){
+ const item=wlSavedAddresses[i];if(!item)return;
+ if(customerUser&&db){
+  const clear=await db.from("customer_addresses").update({is_default:false}).eq("user_id",customerUser.id);
+  if(clear.error){alert("Could not update the default address.");return}
+  const set=await db.from("customer_addresses").update({is_default:true}).eq("id",item.id).eq("user_id",customerUser.id);
+  if(set.error){alert("Could not update the default address.");await wlLoadAddresses();return}
+ }
+ wlSavedAddresses=wlSavedAddresses.map(function(x,n){return Object.assign({},x,{is_default:n===i})});
+ localSet(addressStorageKey(),wlSavedAddresses);renderWeblimeAddresses();
+}
+async function removeWeblimeAddress(i){
+ const item=wlSavedAddresses[i];if(!item)return;
+ if(customerUser&&db&&item.id){
+  const result=await db.from("customer_addresses").delete().eq("id",item.id).eq("user_id",customerUser.id);
+  if(result.error){alert("Could not remove address: "+result.error.message);return}
+ }
+ wlSavedAddresses.splice(i,1);
+ if(wlSavedAddresses.length&&!wlSavedAddresses.some(function(x){return x.is_default}))wlSavedAddresses[0].is_default=true;
+ localSet(addressStorageKey(),wlSavedAddresses);renderWeblimeAddresses();
+}
+async function customerSignUp(){
+ if(!db){customerMsg("Account service unavailable.");return}
+ const email=document.getElementById("customerEmail").value.trim(),password=document.getElementById("customerPassword").value;
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||password.length<6){customerMsg("Enter a valid email and a password of at least 6 characters.");return}
+ const result=await db.auth.signUp({email:email,password:password});
+ if(result.error){customerMsg(result.error.message);return}
+ customerUser=result.data.session?result.data.user:null;
+ customerMsg(result.data.session?"Account created and signed in.":"Account created. Check your email to confirm, then sign in.");
+ if(customerUser){await loadCustomerOrders();await wlLoadAddresses();await wlLoadWishlist()}
+}
+async function customerSignIn(){
+ if(!db){customerMsg("Account service unavailable.");return}
+ const email=document.getElementById("customerEmail").value.trim(),password=document.getElementById("customerPassword").value;
+ if(!email||!password){customerMsg("Enter your email and password.");return}
+ const result=await db.auth.signInWithPassword({email:email,password:password});
+ if(result.error){customerMsg(result.error.message);return}
+ customerUser=result.data.user;customerMsg("Signed in as "+customerUser.email);
+ await Promise.all([loadCustomerOrders(),wlLoadAddresses(),wlLoadWishlist()]);
+}
+async function customerResetPassword(){
+ if(!db){customerMsg("Account service unavailable.");return}
+ const email=document.getElementById("customerEmail").value.trim();
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){customerMsg("Enter your account email first.");return}
+ const result=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ customerMsg(result.error?result.error.message:"Password reset email sent. Check your inbox.");
+}
+async function customerSignOut(){
+ if(db)await db.auth.signOut();customerUser=null;customerMsg("Signed out.");
+ document.getElementById("customerOrdersMessage").textContent="Sign in to view orders.";
+ document.getElementById("customerOrders").innerHTML="";
+ await wlLoadAddresses();await wlLoadWishlist();wlRenderAccountBag();
+}
+async function loadCustomerOrders(){
+ if(!customerUser||!db)return;
+ const m=document.getElementById("customerOrdersMessage"),el=document.getElementById("customerOrders");
+ m.textContent="Loading orders…";el.innerHTML="";
+ const result=await db.from("orders").select("id,email,total,status,created_at,paystack_reference").eq("email",customerUser.email).order("created_at",{ascending:false}).limit(50);
+ if(result.error){m.textContent="Order history could not be loaded. Please try again later.";console.warn(result.error);return}
+ m.textContent=result.data.length+" order(s) found.";
+ el.innerHTML=result.data.map(function(o){return '<article style="border-bottom:1px solid #ddd;padding:12px 0"><b>'+escapeHtml(o.status||"Order")+'</b><br><small>'+new Date(o.created_at).toLocaleDateString()+' · '+money(o.total)+'</small><br><small>Reference: '+escapeHtml(o.paystack_reference||"Pending")+'</small></article>'}).join("")||"No orders found for this account.";
+}
+function searchProducts(){
+ const q=document.getElementById("globalSearch").value.trim().toLowerCase();if(!q)return;
+ const matches={street:[],formal:[]};
+ ["street","formal"].forEach(function(type){demoProducts[type].forEach(function(p,i){if([p.name,p.category,p.description,p.tag,p.gender].some(function(v){return String(v||"").toLowerCase().includes(q)}))matches[type].push(i)})});
+ const type=matches.street.length?"street":matches.formal.length?"formal":null;
+ if(!type){showView("specials");document.getElementById("specialProducts").innerHTML='<p class="empty">No matching product found. Try a different search.</p>';return}
+ selected[type]="";gender[type]="All";
+ document.querySelectorAll("#"+type+" .pills .pill").forEach(function(b){b.classList.toggle("active",b.textContent.trim()==="ALL")});
+ showView(type);renderProducts(type);
+ const target=document.getElementById(type==="street"?"streetProducts":"formalProducts");
+ Array.from(target.querySelectorAll(".product")).forEach(function(card,i){card.hidden=!matches[type].includes(i)});
+}
+(function(){
+ const account=document.querySelector("#account .account-grid");
+ if(account&&!document.getElementById("accountBag")){
+  const panel=document.createElement("div");panel.className="account-panel";panel.innerHTML='<h2>Your bag</h2><div id="accountBag"></div>';account.appendChild(panel);
+ }
+ const signout=document.querySelector("#account button[onclick='customerSignOut()']");
+ if(signout&&!document.querySelector("#account button[onclick='customerResetPassword()']")){
+  const reset=document.createElement("button");reset.className="subtle";reset.textContent="FORGOT PASSWORD?";reset.onclick=customerResetPassword;signout.before(reset);
+ }
+ const note=document.querySelector("#addresses .section-head p");if(note)note.textContent="Save addresses to your account and access them across devices. Guest addresses stay on this device.";
+ wlRenderAccountBag();
+ if(db)db.auth.getUser().then(async function(result){
+  if(result.data&&result.data.user){customerUser=result.data.user;await Promise.all([loadCustomerOrders(),wlLoadAddresses(),wlLoadWishlist()])}
+  else{await wlLoadAddresses();await wlLoadWishlist()}
+ });else{wlLoadAddresses();wlLoadWishlist()}
+})();
 </script>
 </body>
 </html>
